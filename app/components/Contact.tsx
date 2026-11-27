@@ -39,49 +39,49 @@ export default function Contact() {
   return (
     <section
       id="contact"
-      className="relative min-h-[calc(100svh-5rem)] border-t border-white/[0.06] bg-[#130A19] py-24 sm:py-32"
+      className="relative min-h-[calc(100svh-5rem)] border-t border-[var(--theme-border)] bg-[var(--theme-background)] py-20 sm:py-28"
     >
       <div className="mx-auto grid max-w-7xl gap-14 px-6 sm:px-8 lg:grid-cols-[1fr_0.85fr] lg:gap-24">
         <div className="flex flex-col justify-between gap-10">
           <div className="space-y-5">
-            <p className="text-[10px] font-semibold tracking-[0.22em] text-[#D7A9C5] uppercase">
+            <p className="text-[10px] font-semibold tracking-[0.22em] text-[var(--theme-accent)] uppercase">
               Say hello
             </p>
-            <h1 className="max-w-xl text-5xl font-semibold leading-[0.98] tracking-[-0.06em] text-[#F5E6DC] sm:text-7xl">
+            <h2 className="max-w-xl text-5xl font-semibold leading-[0.98] tracking-[-0.06em] text-[var(--theme-text)] sm:text-7xl">
               Let&apos;s make
               <br />
-              <span className="font-normal text-[#BDAABD]">something matter.</span>
-            </h1>
-            <p className="max-w-lg pt-2 text-base leading-[1.9] text-[#BDAABD]">
-              Berikut adalah cara untuk menghubungi saya melalui platform sosial media dan email.
+              <span className="font-normal text-[var(--theme-muted)]">something matter.</span>
+            </h2>
+            <p className="max-w-lg pt-2 text-base leading-[1.9] text-[var(--theme-muted)]">
+              Cara menghubungi saya melalui platform sosial media dan email.
             </p>
           </div>
         </div>
 
-        <div className="border-t border-white/10">
+        <div className="overflow-hidden rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-surface)]">
           {contactCards.map((card, idx) => (
             <a
               key={card.name}
               href={card.link}
               target="_blank"
               rel="noopener noreferrer"
-              className="group flex items-center gap-4 border-b border-white/10 py-5 transition-colors hover:bg-white/[0.02] sm:gap-6 sm:py-6"
+              className="group flex min-h-20 items-center gap-4 border-b border-[var(--theme-border)] px-4 py-5 transition-colors last:border-b-0 hover:bg-[var(--theme-soft-surface)] sm:gap-6 sm:px-6 sm:py-6"
             >
-              <span className="w-7 text-[10px] tabular-nums text-[#BDAABD]/60">
+              <span className="w-7 text-[10px] tabular-nums text-[var(--theme-muted)]">
                 0{idx + 1}
               </span>
-              <span className="flex h-10 w-10 shrink-0 items-center justify-center text-[#D7A9C5] transition-transform group-hover:-translate-y-0.5">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center text-[var(--theme-accent)] transition-transform group-hover:-translate-y-0.5">
                 {card.icon}
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-sm font-medium text-[#F5E6DC]">
+                <span className="block text-sm font-medium text-[var(--theme-text)]">
                   {card.name}
                 </span>
-                <span className="mt-1 block break-all text-xs text-[#BDAABD]">
+                <span className="mt-1 block break-all text-xs text-[var(--theme-muted)]">
                   {card.value}
                 </span>
               </span>
-              <span className="flex items-center gap-2 text-xs text-[#BDAABD] transition-colors group-hover:text-[#D7A9C5]">
+              <span className="flex items-center gap-2 text-xs text-[var(--theme-muted)] transition-colors group-hover:text-[var(--theme-text)]">
                 <span className="hidden sm:inline">{card.actionText}</span>
                 <ArrowUpRight size={16} aria-hidden="true" />
               </span>

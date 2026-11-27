@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
@@ -25,13 +26,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="id"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
       <body className="min-h-full flex flex-col">
-        <main className="min-h-screen bg-[#130A19] text-[#F5E6DC]">
+        <main className="min-h-screen bg-[var(--theme-background)] text-[var(--theme-text)]">
           <Navbar />
           {children}
           <Footer />
         </main>
+        <Script
+          id="portfolio-theme-init"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{
+            __html: `try {
+              const savedTheme = window.localStorage.getItem("portfolio-theme");
+              if (savedTheme === "light" || savedTheme === "dark") {
+                document.documentElement.dataset.theme = savedTheme;
+              }
+            } catch (error) {
+              console.warn("Unable to restore the saved portfolio theme.", error);
+            }`,
+          }}
+        />
       </body>
     </html>
   );
