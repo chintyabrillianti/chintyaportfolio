@@ -1,3 +1,5 @@
+import { existsSync } from "node:fs";
+import path from "node:path";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,6 +13,8 @@ import {
 import ProjectFaq from "../../components/ProjectFaq";
 import CydicsFaq from "../../components/CydicsFaq";
 import BeneFaq from "../../components/BeneFaq";
+import PicaiFaq from "../../components/PicaiFaq";
+import ProjectPreviewGallery from "../../components/ProjectPreviewGallery";
 import { GithubIcon } from "../../components/Icons";
 import { getProjectDetail, projectSlugs } from "../../data/projectDetails";
 import { projectsData } from "../../data/portfolioData";
@@ -66,18 +70,43 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
 
   const isCydics = project.id === "cydics";
   const isBene = project.id === "bene";
+  const isPicai = project.id === "picai";
+  const showProjectLinks = !isPicai && Boolean(project.liveDemo || project.github);
+  const availablePreviewSlides =
+    isPicai && project.previewGallery
+      ? project.previewGallery.filter((slide) =>
+          existsSync(
+            path.join(process.cwd(), "public", slide.src.replace(/^\/+/, "")),
+          ),
+        )
+      : [];
   const showFeatures = project.showFeaturesSection !== false;
   const showContributions = project.showContributionSection !== false;
-  const sectionLinks: [string, string][] = [
-    ["Overview", "#overview"],
-    ["Preview", "#preview"],
-    ...(showFeatures ? ([["Features", "#features"]] as [string, string][]) : []),
-    ["Tech Stack", "#technology"],
-    ...(showContributions
-      ? ([["Contribution", "#contribution"]] as [string, string][])
-      : []),
-    ["FAQ", "#faq"],
-  ];
+  const sectionLinks: [string, string][] = isPicai
+    ? [
+        ["Gambaran", "#overview"],
+        ["Pratinjau", "#preview"],
+        ...(showFeatures
+          ? ([["Fitur Utama", "#features"]] as [string, string][])
+          : []),
+        ["Teknologi", "#technology"],
+        ...(showContributions
+          ? ([["Kontribusi", "#contribution"]] as [string, string][])
+          : []),
+        ["Pertanyaan Umum", "#faq"],
+      ]
+    : [
+        ["Overview", "#overview"],
+        ["Preview", "#preview"],
+        ...(showFeatures
+          ? ([["Features", "#features"]] as [string, string][])
+          : []),
+        ["Tech Stack", "#technology"],
+        ...(showContributions
+          ? ([["Contribution", "#contribution"]] as [string, string][])
+          : []),
+        ["FAQ", "#faq"],
+      ];
 
   const currentIndex = projectsData.findIndex((item) => item.id === project.id);
   const previousProject =
@@ -96,7 +125,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[var(--theme-border)] bg-[var(--theme-surface)] px-4 text-xs font-medium text-[var(--theme-text)] transition-colors hover:border-[var(--theme-accent)] hover:bg-[var(--theme-accent-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
         >
           <ArrowLeft size={14} aria-hidden="true" />
-          Kembali ke Projects
+          {isPicai ? "Kembali ke Daftar Proyek" : "Kembali ke Projects"}
         </Link>
 
         <header className="grid gap-8 py-12 sm:py-16 lg:grid-cols-[1fr_auto] lg:items-end">
@@ -112,35 +141,37 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             </p>
           </div>
 
-          <div className="flex flex-wrap gap-3">
-            {project.liveDemo && (
-              <a
-                href={project.liveDemo}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--theme-accent)] px-5 text-sm font-semibold text-[var(--theme-on-accent)] shadow-[0_8px_24px_var(--theme-shadow)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[var(--theme-pink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
-              >
-                Live Demo
-                <ExternalLink size={15} aria-hidden="true" />
-              </a>
-            )}
-            {project.github && (
-              <a
-                href={project.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--theme-border-strong)] bg-[var(--theme-surface)] px-5 text-sm font-medium text-[var(--theme-text)] transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-[var(--theme-accent)] hover:bg-[var(--theme-accent-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
-              >
-                <GithubIcon size={15} aria-hidden="true" />
-                GitHub
-                <ArrowUpRight size={14} aria-hidden="true" />
-              </a>
-            )}
-          </div>
+          {showProjectLinks && (
+            <div className="flex flex-wrap gap-3">
+              {project.liveDemo && (
+                <a
+                  href={project.liveDemo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--theme-accent)] px-5 text-sm font-semibold text-[var(--theme-on-accent)] shadow-[0_8px_24px_var(--theme-shadow)] transition-[transform,background-color] duration-200 hover:-translate-y-0.5 hover:bg-[var(--theme-pink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+                >
+                  Live Demo
+                  <ExternalLink size={15} aria-hidden="true" />
+                </a>
+              )}
+              {project.github && (
+                <a
+                  href={project.github}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--theme-border-strong)] bg-[var(--theme-surface)] px-5 text-sm font-medium text-[var(--theme-text)] transition-[transform,border-color,background-color] duration-200 hover:-translate-y-0.5 hover:border-[var(--theme-accent)] hover:bg-[var(--theme-accent-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+                >
+                  <GithubIcon size={15} aria-hidden="true" />
+                  GitHub
+                  <ArrowUpRight size={14} aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          )}
         </header>
 
         <nav
-          aria-label="Navigasi bagian project"
+          aria-label={isPicai ? "Navigasi bagian proyek" : "Navigasi bagian project"}
           className="mb-14 flex gap-2 overflow-x-auto border-y border-[var(--theme-border)] py-3"
         >
           {sectionLinks.map(([label, href]) => (
@@ -158,7 +189,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           id="overview"
           className="scroll-mt-28 border-b border-[var(--theme-border)] pb-14"
         >
-          <SectionHeading eyebrow="Project Overview" title={`Tentang ${project.shortTitle}`} />
+          <SectionHeading
+            eyebrow={isPicai ? "Gambaran Proyek" : "Project Overview"}
+            title={`Tentang ${project.shortTitle}`}
+          />
           <p className="max-w-4xl text-sm leading-7 text-[var(--theme-muted)] sm:text-base sm:leading-8">
             {project.description}
           </p>
@@ -187,21 +221,31 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           id="preview"
           className="scroll-mt-28 border-b border-[var(--theme-border)] py-14"
         >
-          <SectionHeading eyebrow="Project Preview" title="Tampilan utama" />
-          <figure className="overflow-hidden rounded-3xl border border-[var(--theme-border)] bg-[#0b0b10] p-2 shadow-[0_24px_70px_var(--theme-shadow)] sm:p-3">
-            <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-[#0b0b10]">
-              <Image
-                src={project.image}
-                alt={`Screenshot halaman utama ${project.shortTitle}`}
-                fill
-                sizes="(max-width: 768px) 100vw, 1152px"
-                className="object-contain"
-              />
-            </div>
-            <figcaption className="px-3 py-3 text-xs text-[var(--theme-muted)] sm:px-4">
-              Screenshot halaman utama {project.shortTitle}
-            </figcaption>
-          </figure>
+          <SectionHeading
+            eyebrow={isPicai ? "Pratinjau Proyek" : "Project Preview"}
+            title={isPicai ? "Tampilan Utama" : "Tampilan utama"}
+          />
+          {isPicai && availablePreviewSlides.length > 0 ? (
+            <ProjectPreviewGallery
+              slides={availablePreviewSlides}
+              projectTitle={project.shortTitle}
+            />
+          ) : (
+            <figure className="overflow-hidden rounded-3xl border border-[var(--theme-border)] bg-[#0b0b10] p-2 shadow-[0_24px_70px_var(--theme-shadow)] sm:p-3">
+              <div className="relative aspect-[16/9] overflow-hidden rounded-2xl bg-[#0b0b10]">
+                <Image
+                  src={project.image}
+                  alt={`Screenshot halaman utama ${project.shortTitle}`}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 1152px"
+                  className="object-contain"
+                />
+              </div>
+              <figcaption className="px-3 py-3 text-xs text-[var(--theme-muted)] sm:px-4">
+                Screenshot halaman utama {project.shortTitle}
+              </figcaption>
+            </figure>
+          )}
         </section>
 
         {showFeatures && (
@@ -235,7 +279,10 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           id="technology"
           className="scroll-mt-28 border-b border-[var(--theme-border)] py-14"
         >
-          <SectionHeading eyebrow="Technology Stack" title="Teknologi" />
+          <SectionHeading
+            eyebrow={isPicai ? "Teknologi" : "Technology Stack"}
+            title={isPicai ? "Teknologi yang Digunakan" : "Teknologi"}
+          />
           <ul className="flex flex-wrap gap-2">
             {project.technologies.map((technology) => (
               <li
@@ -272,18 +319,23 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
         )}
 
         <section id="faq" className="scroll-mt-28 py-14">
-          <SectionHeading eyebrow="Frequently Asked Questions" title="FAQ" />
+          <SectionHeading
+            eyebrow={isPicai ? "Pertanyaan Umum" : "Frequently Asked Questions"}
+            title={isPicai ? "Pertanyaan yang Sering Diajukan" : "FAQ"}
+          />
           {isCydics ? (
             <CydicsFaq faqs={project.faqs} />
           ) : isBene ? (
             <BeneFaq faqs={project.faqs} />
+          ) : isPicai ? (
+            <PicaiFaq faqs={project.faqs} />
           ) : (
             <ProjectFaq faqs={project.faqs} />
           )}
         </section>
 
         <nav
-          aria-label="Navigasi project lainnya"
+          aria-label={isPicai ? "Navigasi proyek lainnya" : "Navigasi project lainnya"}
           className="grid gap-3 border-t border-[var(--theme-border)] pt-8 sm:grid-cols-2"
         >
           <Link
@@ -297,7 +349,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             />
             <span>
               <span className="block text-[10px] font-medium tracking-wide text-[var(--theme-muted)] uppercase">
-                Project sebelumnya
+                {isPicai ? "Proyek sebelumnya" : "Project sebelumnya"}
               </span>
               <span className="mt-1 block text-sm font-semibold text-[var(--theme-text)]">
                 {previousProject.id.toUpperCase()}
@@ -310,7 +362,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
           >
             <span>
               <span className="block text-[10px] font-medium tracking-wide text-[var(--theme-muted)] uppercase">
-                Project berikutnya
+                {isPicai ? "Proyek berikutnya" : "Project berikutnya"}
               </span>
               <span className="mt-1 block text-sm font-semibold text-[var(--theme-text)]">
                 {nextProject.id.toUpperCase()}

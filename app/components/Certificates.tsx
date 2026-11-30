@@ -20,8 +20,8 @@ const loopedCertificates = [
   ...certificatesData,
 ];
 
-const getCertificateUrl = (file: string) =>
-  file.split("/").map(encodeURIComponent).join("/");
+const getCertificateUrl = (file?: string) =>
+  file ? file.split("/").map(encodeURIComponent).join("/") : "";
 
 const getNextIndex = (
   index: number,

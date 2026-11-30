@@ -1,5 +1,11 @@
 import { projectsData } from "./portfolioData";
 
+export type ProjectPreviewSlide = {
+  src: string;
+  alt: string;
+  caption: string;
+};
+
 type ProjectDetailContent = {
   category: string;
   overview: string;
@@ -11,6 +17,7 @@ type ProjectDetailContent = {
   faqs: { question: string; answer: string }[];
   showFeaturesSection?: boolean;
   showContributionSection?: boolean;
+  previewGallery?: ProjectPreviewSlide[];
 };
 
 const projectDetailContent = {
@@ -192,6 +199,136 @@ const projectDetailContent = {
         question: "Bagaimana cara mendapatkan informasi lebih lanjut mengenai layanan BENE?",
         answer:
           "Silahkan mengakses informasi kontak yang tersedia pada website BENE, menghubungi perusahaan secara langsung melalui tombol atau tautan WhatsApp yang terintegrasi.",
+      },
+    ],
+  },
+  picai: {
+    category: "Aplikasi Property Intelligence Berbasis AI",
+    overview:
+      "PICai (Property Intelligence Copilot AI) adalah aplikasi property intelligence berbasis AI yang dirancang untuk membantu pengguna menjelajahi, melakukan filtering, membandingkan, dan menganalisis 215.469 data historis sewa HDB Singapura melalui query bahasa alami.",
+    goal:
+      "Menghadirkan pengalaman eksplorasi data sewa yang lebih cerdas dan interaktif dengan menggabungkan query parsing berbasis bahasa alami, filtering database terstruktur, recommendation scoring, pencarian percakapan, perbandingan properti, serta ringkasan listing berbasis AI.",
+    challenge:
+      "Menjelajahi 215.469 data historis sewa HDB Singapura menggunakan filter statis menyulitkan pengguna untuk menyampaikan kriteria sewa yang spesifik, mengajukan pertanyaan lanjutan secara kontekstual, membandingkan listing secara berdampingan, dan memahami pilihan hunian dengan cepat.",
+    solution:
+      "Membangun aplikasi full-stack dengan backend FastAPI, database PostgreSQL, pemrosesan data menggunakan SQLAlchemy dan Pandas, frontend Next.js berbasis TypeScript, serta integrasi Groq API menggunakan model openai/gpt-oss-20b untuk query parsing, pencarian percakapan, recommendation scoring, dan ringkasan listing—yang divalidasi melalui unit test backend dan frontend, evaluasi AI terstruktur, evaluasi ranking pencarian, serta pengujian keandalan API.",
+    showFeaturesSection: false,
+    showContributionSection: false,
+    previewGallery: [
+      {
+        src: "/projects/picai.jpg",
+        alt: "Tangkapan layar halaman utama PICai — Property Intelligence Copilot AI",
+        caption: "Pratinjau halaman utama PICai",
+      },
+      {
+        src: "/projects/picai-2.jpg",
+        alt: "Tangkapan layar tampilan kedua PICai",
+        caption: "Pratinjau PICai — Tampilan 2",
+      },
+      {
+        src: "/projects/picai-3.jpg",
+        alt: "Tangkapan layar tampilan ketiga PICai",
+        caption: "Pratinjau PICai — Tampilan 3",
+      },
+      {
+        src: "/projects/picai-4.jpg",
+        alt: "Tangkapan layar tampilan keempat PICai",
+        caption: "Pratinjau PICai — Tampilan 4",
+      },
+      {
+        src: "/projects/picai-5.jpg",
+        alt: "Tangkapan layar tampilan kelima PICai",
+        caption: "Pratinjau PICai — Tampilan 5",
+      },
+    ],
+    features: [
+      {
+        title: "Pencarian Properti dengan Bahasa Alami",
+        description:
+          "Memungkinkan pengguna menjelajahi data historis sewa HDB Singapura menggunakan query bahasa alami tanpa hanya bergantung pada formulir filter manual.",
+      },
+      {
+        title: "AI Query Parsing",
+        description:
+          "Mengubah permintaan pencarian dalam bahasa alami melalui Groq API (openai/gpt-oss-20b) menjadi kriteria terstruktur agar query lebih akurat.",
+      },
+      {
+        title: "Filtering Properti Terstruktur",
+        description:
+          "Menerapkan filtering database terstruktur pada PostgreSQL melalui SQLAlchemy di seluruh 215.469 data historis sewa HDB.",
+      },
+      {
+        title: "Mesin Rekomendasi & Ranking",
+        description:
+          "Memberikan skor rekomendasi dan menyusun peringkat data sewa yang cocok agar pilihan properti paling relevan tampil lebih dulu.",
+      },
+      {
+        title: "Pencarian Percakapan & Pertanyaan Lanjutan",
+        description:
+          "Mendukung query lanjutan secara kontekstual sehingga pengguna dapat mempersempit kriteria pencarian sewa secara bertahap.",
+      },
+      {
+        title: "Perbandingan Properti",
+        description:
+          "Memungkinkan pengguna membandingkan beberapa data sewa HDB terpilih untuk mengevaluasi perbedaan antar pilihan.",
+      },
+      {
+        title: "Ringkasan Listing Berbasis AI",
+        description:
+          "Menghasilkan ringkasan listing properti berbasis AI agar pengguna dapat memahami informasi utama unit sewa secara lebih cepat.",
+      },
+      {
+        title: "Evaluasi Ranking Pencarian",
+        description:
+          "Mengevaluasi perilaku rekomendasi dan ranking pencarian untuk memverifikasi relevansi hasil di berbagai query.",
+      },
+      {
+        title: "Pengujian & Evaluasi AI",
+        description:
+          "Mencakup unit test backend dan frontend, evaluasi AI terstruktur, evaluasi ranking pencarian, serta pengujian keandalan API.",
+      },
+    ],
+    contributions: [
+      "Membangun backend FastAPI dan REST API dengan PostgreSQL, SQLAlchemy, serta Pandas untuk mengelola 215.469 data historis sewa HDB Singapura.",
+      "Mengintegrasikan Groq API dengan model openai/gpt-oss-20b untuk query parsing bahasa alami, pencarian percakapan kontekstual, recommendation scoring, dan ringkasan properti berbasis AI.",
+      "Mengembangkan frontend interaktif menggunakan Next.js, React, TypeScript, dan Tailwind CSS untuk pencarian, filtering, perbandingan properti, serta ringkasan listing.",
+      "Mengimplementasikan unit test backend dan frontend, evaluasi AI terstruktur, evaluasi ranking pencarian, serta pengujian keandalan API.",
+    ],
+    faqs: [
+      {
+        question: "Apa itu PICai?",
+        answer:
+          "PICai (Property Intelligence Copilot AI) adalah aplikasi property intelligence berbasis AI yang membantu pengguna menjelajahi, melakukan filtering, membandingkan, dan menganalisis data historis sewa HDB Singapura menggunakan query bahasa alami.",
+      },
+      {
+        question: "Dataset apa yang dianalisis oleh PICai?",
+        answer:
+          "PICai mengolah dataset berisi 215.469 data historis sewa HDB Singapura yang disimpan di PostgreSQL dan diproses menggunakan SQLAlchemy serta Pandas.",
+      },
+      {
+        question: "Bagaimana cara kerja pencarian properti dengan bahasa alami di PICai?",
+        answer:
+          "PICai memanfaatkan AI query parsing melalui Groq API (openai/gpt-oss-20b) untuk menerjemahkan query bahasa alami menjadi filter database terstruktur, lalu menggabungkan filtering PostgreSQL dengan recommendation scoring untuk menyusun peringkat listing sewa yang paling relevan.",
+      },
+      {
+        question: "Fitur apa saja yang membantu pengguna membandingkan dan mengevaluasi listing?",
+        answer:
+          "Pengguna dapat menelusuri hasil rekomendasi berperingkat, membandingkan data properti secara langsung, serta membaca ringkasan listing properti berbasis AI agar proses evaluasi lebih cepat dan jelas.",
+      },
+      {
+        question: "Apakah pengguna dapat mempersempit pencarian dengan pertanyaan lanjutan?",
+        answer:
+          "Ya. PICai mendukung pencarian percakapan kontekstual dan pertanyaan lanjutan (follow-up), sehingga pengguna dapat menyesuaikan atau mempersempit hasil eksplorasi sewa secara bertahap.",
+      },
+      {
+        question: "Teknologi dan model AI apa yang digunakan pada PICai?",
+        answer:
+          "Backend dibangun menggunakan Python, FastAPI, PostgreSQL, SQLAlchemy, Pandas, dan REST API; frontend menggunakan Next.js, React, TypeScript, dan Tailwind CSS; sedangkan kapabilitas AI berjalan melalui Groq API dengan model openai/gpt-oss-20b.",
+      },
+      {
+        question: "Bagaimana kualitas ranking pencarian dan keandalan AI diuji?",
+        answer:
+          "PICai dilengkapi dengan unit test pada sisi backend dan frontend, evaluasi AI terstruktur, evaluasi ranking pencarian, serta pengujian keandalan API.",
       },
     ],
   },

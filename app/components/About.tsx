@@ -92,6 +92,7 @@ export function Education() {
   const prefersReducedMotion = useReducedMotion();
   const interestAreas = [
     { label: "Full Stack Developer", icon: Code2 },
+    { label: "AI Engineer", icon: Workflow },
     { label: "Web Developer", icon: Globe2 },
     { label: "Frontend Developer", icon: Monitor },
     { label: "Backend Developer", icon: Server },

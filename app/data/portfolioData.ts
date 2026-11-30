@@ -2,7 +2,7 @@ export const personalData = {
   name: "Chintya Ayu Brillianti",
   shortName: "Chintya.",
   title: "FULL STACK DEVELOPER",
-  bio: "Saya Lulusan S1 Teknik Informatika Universitas Pamulang, Saya terbiasa mengembangkan aplikasi berbasis web. Memiliki pengalaman sebagai Full Stack Developer selama 1 tahun.",
+  bio: "Lulusan S1 Teknik Informatika dengan pengalaman 1 tahun sebagai Full Stack Developer dalam pengembangan aplikasi web end-to-end, mulai dari perancangan, pengembangan, integrasi, hingga implementasi dan maintenance. Saya juga aktif mengembangkan kompetensi di bidang AI Engineering melalui pengembangan aplikasi berbasis AI, integrasi LLM, dan AI Agent.",
   education: {
     degree: "S1 Teknik Informatika",
     institution: "Universitas Pamulang",
@@ -10,9 +10,13 @@ export const personalData = {
     year: "2026"
   },
   interests: [
-    "Full Stack Web Development",
-    "Web Development",
-    "UI/UX Design"
+    "Full Stack Developer",
+    "AI Engineer",
+    "Web Developer",
+    "Frontend Developer",
+    "Backend Developer",
+    "UI/UX Designer",
+    "Software Engineer"
   ],
   socials: {
     email: "chintyabrillianti@gmail.com",
@@ -68,7 +72,19 @@ export const experiencesData = [
   }
 ];
 
-export const projectsData = [
+export type ProjectItem = {
+  id: string;
+  title: string;
+  subtitle: string;
+  description: string;
+  technologies: string[];
+  liveDemo?: string;
+  github?: string;
+  status: string;
+  image: string;
+};
+
+export const projectsData: ProjectItem[] = [
   {
     id: "cydics",
     title: "CYDICS — Social Assistance Management System",
@@ -90,5 +106,14 @@ export const projectsData = [
     github: "https://github.com/chintyabrillianti/tube-profile",
     status: "Completed",
     image: "/projects/Bene.jpg"
+  },
+  {
+    id: "picai",
+    title: "PICai — Property Intelligence Copilot AI",
+    subtitle: "Aplikasi Property Intelligence Berbasis AI untuk Data Sewa HDB Singapura",
+    description: "PICai adalah aplikasi property intelligence berbasis AI yang dirancang untuk membantu pengguna menjelajahi, melakukan filtering, membandingkan, dan menganalisis data historis sewa HDB Singapura melalui query bahasa alami. Aplikasi ini menggabungkan query parsing berbasis AI, filtering database terstruktur, recommendation scoring, pencarian percakapan (conversational search), perbandingan properti, serta ringkasan listing berbasis AI untuk menghadirkan pengalaman eksplorasi data sewa yang lebih cerdas dan interaktif.",
+    technologies: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Pandas", "Groq API", "Next.js", "React", "TypeScript", "Tailwind CSS", "REST API"],
+    status: "Completed",
+    image: "/projects/picai.jpg"
   }
 ];

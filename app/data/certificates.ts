@@ -2,11 +2,17 @@ export type Certificate = {
   name: string;
   organization: string;
   year: string;
-  file: string;
+  file?: string;
   category: "certification" | "training";
 };
 
 export const certificatesData: Certificate[] = [
+  {
+    name: "IT – AI Agent for Programming",
+    organization: "IBM SkillsBuild",
+    year: "2026",
+    category: "training",
+  },
   {
     name: "Network Administrator (NA) - LSP",
     organization: "Badan Nasional Sertifikasi Profesi (BNSP)",
