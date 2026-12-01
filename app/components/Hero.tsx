@@ -56,16 +56,18 @@ export default function Hero() {
             </h1>
             <p
               aria-label={personalData.title}
-              className="pt-2 text-xs font-medium tracking-[0.22em] text-[var(--theme-muted)] uppercase sm:text-sm"
+              className="pt-2 text-[0.68rem] font-medium tracking-[0.12em] text-[var(--theme-muted)] uppercase sm:text-sm sm:tracking-[0.22em]"
             >
               <span aria-hidden="true">
                 {useStaticTitle ? personalData.title : typedTitle}
               </span>
-              {hasHydrated && !useStaticTitle && (
-                <span className="typing-cursor ml-1" aria-hidden="true">
-                  |
-                </span>
-              )}
+              {hasHydrated &&
+                !useStaticTitle &&
+                typedTitle.length < personalData.title.length && (
+                  <span className="typing-cursor ml-1" aria-hidden="true">
+                    |
+                  </span>
+                )}
             </p>
           </div>
 
@@ -193,7 +195,7 @@ export default function Hero() {
             <div className="h-2 w-2 rounded-full bg-[var(--theme-accent)]" />
             <div>
               <p className="text-xs font-semibold text-[var(--theme-text)]">Open to Work</p>
-              <p className="text-[10px] text-[var(--theme-muted)]">FULL STACK DEVELOPER</p>
+              <p className="text-[10px] text-[var(--theme-muted)]">FULL STACK · AI ENGINEER</p>
             </div>
           </div>
         </div>

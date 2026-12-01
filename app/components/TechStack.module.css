@@ -1174,7 +1174,7 @@
 .modalItem {
   display: flex;
   min-width: 0;
-  min-height: 2.75rem;
+  min-height: 3.25rem;
   align-items: center;
   gap: 0.6rem;
   padding: 0.45rem 0.55rem;
@@ -1189,6 +1189,12 @@
     border-color 220ms ease,
     background-color 220ms ease,
     box-shadow 220ms ease;
+}
+
+.modalSkillCopy {
+  display: grid;
+  min-width: 0;
+  gap: 0.1rem;
 }
 
 .modalItem:hover {

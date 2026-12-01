@@ -1,8 +1,8 @@
 export const personalData = {
   name: "Chintya Ayu Brillianti",
   shortName: "Chintya.",
-  title: "FULL STACK DEVELOPER",
-  bio: "Lulusan S1 Teknik Informatika dengan pengalaman 1 tahun sebagai Full Stack Developer dalam pengembangan aplikasi web end-to-end, mulai dari perancangan, pengembangan, integrasi, hingga implementasi dan maintenance. Saya juga aktif mengembangkan kompetensi di bidang AI Engineering melalui pengembangan aplikasi berbasis AI, integrasi LLM, dan AI Agent.",
+  title: "FULL STACK DEVELOPER | AI ENGINEER",
+  bio: "Saya merupakan lulusan S1 Teknik Informatika dengan pengalaman 1 tahun sebagai Full Stack Developer dalam pengembangan aplikasi web end-to-end, mulai dari perancangan, pengembangan, integrasi, hingga implementasi solusi digital. Saya juga mengembangkan kompetensi di bidang AI Engineering melalui pengembangan aplikasi berbasis AI, integrasi Large Language Model (LLM), pengolahan data, serta AI Agent.",
   education: {
     degree: "S1 Teknik Informatika",
     institution: "Universitas Pamulang",
@@ -24,37 +24,6 @@ export const personalData = {
     github: "https://github.com/chintyabrillianti",
     instagram: "https://www.instagram.com/chintyabrilliant/"
   }
-};
-
-export const techStackData = {
-  frontend: [
-    "HTML5",
-    "CSS3",
-    "JavaScript",
-    "TypeScript",
-    "React",
-    "Next.js",
-    "Bootstrap",
-    "Tailwind CSS"
-  ],
-  backend: [
-    "PHP",
-    "Laravel",
-    "REST API"
-  ],
-  database: [
-    "MySQL",
-    "PostgreSQL",
-    "SQL"
-  ],
-  tools: [
-    "Git",
-    "GitHub",
-    "Visual Studio Code",
-    "Postman",
-    "Figma",
-    "IBM SPSS"
-  ]
 };
 
 export const experiencesData = [

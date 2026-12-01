@@ -3,86 +3,64 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import {
-  Accessibility,
   ChartColumn,
   CloudUpload,
-  MonitorSmartphone,
   Network,
   Server,
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
-import { technicalSkillGroups } from "./About";
+import { technicalSkillGroups } from "../data/technicalSkills";
 import styles from "./TechStack.module.css";
 
-type Technology = {
-  title: string;
-  logo: string;
-  colorFilter?: string;
-  isApi?: boolean;
+const technologyLogos: Record<string, string> = {
+  HTML5: "html5/E34F26",
+  CSS3: "css/1572B6",
+  JavaScript: "javascript/F7DF1E",
+  TypeScript: "typescript/3178C6",
+  "React.js": "react/61DAFB",
+  "Next.js": "nextdotjs/000000",
+  "Tailwind CSS": "tailwindcss/06B6D4",
+  Bootstrap: "bootstrap/7952B3",
+  PHP: "php/777BB4",
+  Laravel: "laravel/FF2D20",
+  Python: "python/3776AB",
+  FastAPI: "fastapi/009688",
+  MySQL: "mysql/4479A1",
+  PostgreSQL: "postgresql/4169E1",
+  "Groq API": "groq/F55036",
+  Pandas: "pandas/150458",
+  Git: "git/F05032",
+  GitHub: "github/30283D",
+  Vercel: "vercel/30283D",
+  Netlify: "netlify/00C7B7",
+  "Node.js": "nodedotjs/5FA04E",
+  npm: "npm/CB3837",
+  "Visual Studio Code":
+    "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg",
+  Postman: "postman/FF6C37",
+  Figma: "figma/F24E1E",
+  "Microsoft Excel":
+    "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/microsoftexcel.svg",
 };
 
-const technologies: Technology[] = [
-  { title: "HTML5", logo: "html5/E34F26" },
-  { title: "CSS3", logo: "css/1572B6" },
-  { title: "JavaScript", logo: "javascript/F7DF1E" },
-  { title: "TypeScript", logo: "typescript/3178C6" },
-  { title: "React", logo: "react/61DAFB" },
-  { title: "Next.js", logo: "nextdotjs/000000" },
-  { title: "Tailwind CSS", logo: "tailwindcss/06B6D4" },
-  { title: "Bootstrap 5", logo: "bootstrap/7952B3" },
-  { title: "PHP", logo: "php/777BB4" },
-  { title: "Laravel", logo: "laravel/FF2D20" },
-  { title: "MySQL", logo: "mysql/4479A1" },
-  { title: "PostgreSQL", logo: "postgresql/4169E1" },
-  { title: "Git", logo: "git/F05032" },
-  { title: "GitHub", logo: "github/30283D" },
-  { title: "Vercel", logo: "vercel/30283D" },
-  { title: "Netlify", logo: "netlify/00C7B7" },
-  { title: "Node.js", logo: "nodedotjs/5FA04E" },
-  { title: "npm", logo: "npm/CB3837" },
-  { title: "Vite", logo: "vite/646CFF" },
-  {
-    title: "Visual Studio Code",
-    logo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/vscode/vscode-original.svg",
-  },
-  { title: "Postman", logo: "postman/FF6C37" },
-  { title: "Figma", logo: "figma/F24E1E" },
-  {
-    title: "Microsoft Excel",
-    logo: "https://cdn.jsdelivr.net/npm/simple-icons@latest/icons/microsoftexcel.svg",
-  },
-  { title: "REST API", logo: "", isApi: true },
-];
-
-const technologyByTitle = new Map(
-  technologies.map((technology) => [technology.title, technology]),
-);
-
 const fallbackIconsByTitle: Partial<Record<string, LucideIcon>> = {
-  "API Integration": Network,
+  "REST API": Network,
   EthioDeploy: CloudUpload,
   "IBM SPSS": ChartColumn,
   Laragon: Server,
-  "Reduced Motion Support": Accessibility,
-  "Responsive Web Design": MonitorSmartphone,
+  SQLAlchemy: Server,
 };
-
-function getMarqueeLabel(skill: string) {
-  if (skill === "React.js") return "React";
-  if (skill === "Bootstrap") return "Bootstrap 5";
-  return skill;
-}
 
 const marqueeTechnologies = Array.from(
   new Map(
     technicalSkillGroups.flatMap((group) =>
       group.skills.map((skill) => {
-        const title = getMarqueeLabel(skill);
+        const title = skill.title;
         return [
           title,
           {
             title,
-            logo: technologyByTitle.get(title),
+            logo: technologyLogos[title],
             fallbackIcon: fallbackIconsByTitle[title] ?? group.icon,
           },
         ] as const;
@@ -92,17 +70,16 @@ const marqueeTechnologies = Array.from(
 );
 
 type TechnologyIconProps = {
-  logo?: Technology;
+  logo?: string;
   fallbackIcon: LucideIcon;
 };
 
 function TechnologyIcon({ logo, fallbackIcon: Icon }: TechnologyIconProps) {
   const [imageFailed, setImageFailed] = useState(false);
 
-  if (!logo?.logo || imageFailed) {
-    const FallbackIcon = logo?.isApi ? Network : Icon;
+  if (!logo || imageFailed) {
     return (
-      <FallbackIcon
+      <Icon
         aria-hidden="true"
         className={styles.logo}
         strokeWidth={1.8}
@@ -113,15 +90,14 @@ function TechnologyIcon({ logo, fallbackIcon: Icon }: TechnologyIconProps) {
   return (
     <Image
       src={
-        logo.logo.startsWith("http")
-          ? logo.logo
-          : `https://cdn.simpleicons.org/${logo.logo}`
+        logo.startsWith("http")
+          ? logo
+          : `https://cdn.simpleicons.org/${logo}`
       }
       alt=""
       width={26}
       height={26}
       className={styles.logo}
-      style={logo.colorFilter ? { filter: logo.colorFilter } : undefined}
       onError={() => setImageFailed(true)}
       loading="lazy"
       unoptimized
@@ -206,7 +182,7 @@ export default function TechStack() {
             </h2>
           </div>
           <p className={styles.headingDescription}>
-            Teknologi yang biasa saya pakai.
+            Teknologi Full Stack Development &amp; AI Engineering.
           </p>
         </div>
 
@@ -259,11 +235,8 @@ export default function TechStack() {
                 <p className={styles.eyebrow}>TECHNOLOGY &amp; TOOLS</p>
                 <h2 id="tech-stack-modal-title">Keahlian Teknis &amp; Tools</h2>
                 <p id="tech-stack-modal-description">
-                  {technicalSkillGroups.reduce(
-                    (total, group) => total + group.skills.length,
-                    0,
-                  )}{" "}
-                  teknologi dan praktik yang digunakan.
+                  {marqueeTechnologies.length} teknologi dan tools dari
+                  project serta data portfolio.
                 </p>
               </div>
               <button
@@ -304,18 +277,17 @@ export default function TechStack() {
                     </h3>
                     <ul>
                       {group.skills.map((skill) => {
-                        const title = getMarqueeLabel(skill);
-                        const logo = technologyByTitle.get(title);
-
                         return (
-                          <li className={styles.modalItem} key={skill}>
+                          <li className={styles.modalItem} key={skill.title}>
                             <span className={styles.logoFrame}>
                               <TechnologyIcon
-                                logo={logo}
+                                logo={technologyLogos[skill.title]}
                                 fallbackIcon={group.icon}
                               />
                             </span>
-                            <span>{skill}</span>
+                            <span className={styles.modalSkillCopy}>
+                              <span>{skill.title}</span>
+                            </span>
                           </li>
                         );
                       })}

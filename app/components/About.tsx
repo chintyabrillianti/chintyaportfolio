@@ -1,15 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { personalData, techStackData } from "../data/portfolioData";
+import { personalData } from "../data/portfolioData";
+import { technicalSkillGroups } from "../data/technicalSkills";
 import Image from "next/image";
 import {
   CalendarDays,
   Check,
-  Code,
   Code2,
   Cpu,
-  Database,
   FileCheck2,
   Globe2,
   GraduationCap,
@@ -18,13 +17,11 @@ import {
   Monitor,
   PanelsTopLeft,
   Server,
-  Wrench,
   Workflow,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import styles from "./TechStack.module.css";
 
@@ -236,54 +233,6 @@ export function Education() {
   );
 }
 
-export type TechnicalSkillGroup = {
-  title: string;
-  icon: LucideIcon;
-  skills: string[];
-};
-
-export const technicalSkillGroups: TechnicalSkillGroup[] = [
-  {
-    title: "Backend Development",
-    icon: Server,
-    skills: techStackData.backend,
-  },
-  {
-    title: "Database Management",
-    icon: Database,
-    skills: techStackData.database,
-  },
-  {
-    title: "Frontend Development",
-    icon: Code,
-    skills: techStackData.frontend.map((skill) => skill === "React" ? "React.js" : skill),
-  },
-  {
-    title: "Development Tools & Environment",
-    icon: Wrench,
-    skills: [
-      ...techStackData.tools,
-      "Microsoft Excel",
-      "Node.js",
-      "npm",
-      "Vite",
-      "Laragon",
-      "Vercel",
-      "Netlify",
-      "EthioDeploy",
-    ],
-  },
-  {
-    title: "Development Practices",
-    icon: Workflow,
-    skills: [
-      "Responsive Web Design",
-      "API Integration",
-      "Reduced Motion Support",
-    ],
-  },
-];
-
 type TechnicalStackCarouselProps = {
   activeIndex?: number;
   autoAdvancePaused?: boolean;
@@ -357,7 +306,7 @@ export function TechnicalStackCarousel({
         <div
           className={styles.aboutStack}
           role="region"
-          aria-label="Carousel lima kategori keahlian teknis"
+          aria-label={`Carousel ${technicalSkillGroups.length} kategori keahlian teknis`}
           aria-roledescription="carousel"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={(event) =>
@@ -402,8 +351,8 @@ export function TechnicalStackCarousel({
                   <span className={styles.aboutStackCardSkills}>
                     {showSkillList ? (
                       group.skills.map((skill) => (
-                        <span className={styles.aboutStackSkill} key={skill}>
-                          {skill}
+                        <span className={styles.aboutStackSkill} key={skill.title}>
+                          {skill.title}
                         </span>
                       ))
                     ) : (
