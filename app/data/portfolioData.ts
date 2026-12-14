@@ -84,5 +84,27 @@ export const projectsData: ProjectItem[] = [
     technologies: ["Python", "FastAPI", "PostgreSQL", "SQLAlchemy", "Pandas", "Groq API", "Next.js", "React", "TypeScript", "Tailwind CSS", "REST API"],
     status: "Completed",
     image: "/projects/picai.jpg"
+  },
+  {
+    id: "leekuanyewai",
+    title: "LeeKuanYewAI — Historical AI Assistant",
+    subtitle: "AI Engineering / Retrieval-Augmented Generation (RAG)",
+    description:
+      "Chatbot historis berbasis AI yang terinspirasi dari Lee Kuan Yew, dirancang untuk menjawab pertanyaan menggunakan materi sejarah berbasis sumber melalui Retrieval-Augmented Generation (RAG). Ini merupakan simulasi historis berbasis AI, bukan Lee Kuan Yew maupun representasi resmi pandangannya.",
+    technologies: [
+      "Python 3.13",
+      "Google Gemini API (google-genai)",
+      "Gemini Embedding (gemini-embedding-001)",
+      "ChromaDB",
+      "FastAPI",
+      "Streamlit",
+      "PyMuPDF",
+      "BeautifulSoup4",
+      "Requests",
+      "RAGAS and custom evaluation",
+    ],
+    github: "https://github.com/chintyabrillianti/LeeKuanYewAI",
+    status: "Completed",
+    image: "/projects/leekuanyewai-main.png",
   }
 ];

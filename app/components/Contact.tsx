@@ -3,36 +3,38 @@
 import { personalData } from "../data/portfolioData";
 import { GithubIcon, LinkedinIcon, InstagramIcon } from "./Icons";
 import { Mail, ArrowUpRight } from "lucide-react";
+import { useLanguage } from "../hooks/useLanguage";
 
 export default function Contact() {
+  const { t } = useLanguage();
   const contactCards = [
     {
       name: "Email",
       value: personalData.socials.email,
       icon: <Mail size={24} />,
       link: `mailto:${personalData.socials.email}`,
-      actionText: "Send Email"
+      actionText: t.contact.actions.sendEmail
     },
     {
       name: "LinkedIn",
       value: "chintyaayubrillianti",
       icon: <LinkedinIcon size={24} />,
       link: personalData.socials.linkedin,
-      actionText: "Connect"
+      actionText: t.contact.actions.connect
     },
     {
       name: "GitHub",
       value: "chintyabrillianti",
       icon: <GithubIcon size={24} />,
       link: personalData.socials.github,
-      actionText: "Follow"
+      actionText: t.contact.actions.follow
     },
     {
       name: "Instagram",
       value: "chintyabrilliant",
       icon: <InstagramIcon size={24} />,
       link: personalData.socials.instagram,
-      actionText: "Follow"
+      actionText: t.contact.actions.follow
     }
   ];
 
@@ -41,24 +43,25 @@ export default function Contact() {
       id="contact"
       className="relative min-h-[calc(100svh-5rem)] border-t border-[var(--theme-border)] bg-[var(--theme-background)] py-20 sm:py-28"
     >
-      <div className="mx-auto grid max-w-7xl gap-14 px-6 sm:px-8 lg:grid-cols-[1fr_0.85fr] lg:gap-24">
-        <div className="flex flex-col justify-between gap-10">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 sm:px-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.85fr)] lg:items-start lg:gap-16 xl:gap-20">
+        <div className="flex min-w-0 flex-col justify-between gap-8">
           <div className="space-y-5">
             <p className="text-[10px] font-semibold tracking-[0.22em] text-[var(--theme-accent)] uppercase">
-              Say hello
+              {t.contact.eyebrow}
             </p>
-            <h2 className="max-w-xl text-5xl font-semibold leading-[0.98] tracking-[-0.06em] text-[var(--theme-text)] sm:text-7xl">
-              Let&apos;s make
-              <br />
-              <span className="font-normal text-[var(--theme-muted)]">something matter.</span>
+            <h2 className="max-w-2xl text-[2.125rem] font-semibold leading-[1.08] tracking-[-0.045em] text-[var(--theme-text)] text-balance sm:text-5xl sm:leading-[1.06] lg:text-[3.125rem] lg:leading-[1.05] xl:text-[3.75rem]">
+              <span className="block">{t.contact.headingLine1}</span>
+              <span className="block font-normal text-[var(--theme-muted)]">
+                {t.contact.headingLine2}
+              </span>
             </h2>
-            <p className="max-w-lg pt-2 text-base leading-[1.9] text-[var(--theme-muted)]">
-              Cara menghubungi saya melalui platform sosial media dan email.
+            <p className="max-w-lg pt-1 text-base leading-[1.8] text-[var(--theme-muted)]">
+              {t.contact.description}
             </p>
           </div>
         </div>
 
-        <div className="overflow-hidden rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-surface)]">
+        <div className="min-w-0 overflow-hidden rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-surface)]">
           {contactCards.map((card, idx) => (
             <a
               key={card.name}
@@ -81,7 +84,7 @@ export default function Contact() {
                   {card.value}
                 </span>
               </span>
-              <span className="flex items-center gap-2 text-xs text-[var(--theme-muted)] transition-colors group-hover:text-[var(--theme-text)]">
+              <span className="flex shrink-0 items-center gap-2 whitespace-nowrap text-xs text-[var(--theme-muted)] transition-colors group-hover:text-[var(--theme-text)]">
                 <span className="hidden sm:inline">{card.actionText}</span>
                 <ArrowUpRight size={16} aria-hidden="true" />
               </span>

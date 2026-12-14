@@ -14,6 +14,7 @@ import {
   type MotionValue,
 } from "framer-motion";
 import { projectsData } from "../data/portfolioData";
+import { useLanguage } from "../hooks/useLanguage";
 
 const orbitProject = (index: number) => projectsData[index % projectsData.length];
 
@@ -111,6 +112,7 @@ export default function Projects() {
   const [view, setView] = useState<"spiral" | "list">("spiral");
   const [stageWidth, setStageWidth] = useState(0);
   const prefersReducedMotion = useReducedMotion();
+  const { t } = useLanguage();
   const pointerX = useMotionValue(0);
   const pointerY = useMotionValue(0);
   const clock = useMotionValue(0);
@@ -161,10 +163,10 @@ export default function Projects() {
       <div className="mx-auto max-w-7xl space-y-8 px-6 sm:px-8">
         <div className="space-y-2">
           <p className="text-[10px] font-semibold tracking-[0.22em] text-[var(--theme-accent-foreground)] uppercase">
-            Selected work
+            {t.projects.eyebrow}
           </p>
           <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[var(--theme-text)] sm:text-3xl">
-            Featured Projects
+            {t.projects.heading}
           </h2>
         </div>
       </div>
@@ -195,7 +197,7 @@ export default function Projects() {
                   : "text-[var(--theme-muted)] hover:text-[var(--theme-text)]"
               }`}
             >
-              SPIRAL
+              {t.projects.spiralLabel}
             </button>
             <button
               type="button"
@@ -208,7 +210,7 @@ export default function Projects() {
               }`}
             >
               <Layers3 size={13} aria-hidden="true" />
-              LIST
+              {t.projects.listLabel}
             </button>
           </div>
 
@@ -265,7 +267,9 @@ export default function Projects() {
                       <div className="relative h-full w-full overflow-hidden rounded-lg bg-[var(--theme-soft-surface)] transition-transform duration-700 ease-out hover:scale-[1.025] sm:rounded-xl">
                         <Image
                           src={activeProject.image}
-                          alt={`${activeProject.id.toUpperCase()} project preview`}
+                          alt={t.projects.previewAlt(
+                            activeProject.id.toUpperCase(),
+                          )}
                           fill
                           priority
                           sizes="(max-width: 640px) 72vw, 550px"
@@ -311,7 +315,7 @@ export default function Projects() {
                       <span className="relative block aspect-[2/1] overflow-hidden rounded-xl bg-[var(--theme-soft-surface)]">
                         <Image
                           src={project.image}
-                          alt={`${project.id.toUpperCase()} project preview`}
+                          alt={t.projects.previewAlt(project.id.toUpperCase())}
                           fill
                           sizes="(max-width: 768px) 90vw, 45vw"
                           className="object-contain transition-transform duration-500 group-hover:scale-[1.025]"
@@ -341,7 +345,7 @@ export default function Projects() {
           <button
             type="button"
             onClick={() => moveProject(-1)}
-            aria-label="Project sebelumnya"
+            aria-label={t.projects.prevAria}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--theme-border-strong)] bg-[var(--theme-surface)] text-[var(--theme-text)] transition hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent-foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
           >
             <ArrowLeft size={17} aria-hidden="true" />
@@ -349,7 +353,7 @@ export default function Projects() {
           <button
             type="button"
             onClick={() => moveProject(1)}
-            aria-label="Project berikutnya"
+            aria-label={t.projects.nextAria}
             className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[var(--theme-border-strong)] bg-[var(--theme-surface)] text-[var(--theme-text)] transition hover:border-[var(--theme-accent)] hover:text-[var(--theme-accent-foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
           >
             <ArrowRight size={17} aria-hidden="true" />
@@ -366,7 +370,7 @@ export default function Projects() {
             className="transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
             aria-hidden="true"
           />
-          <span className="sr-only">Buka detail project</span>
+          <span className="sr-only">{t.projects.openDetailSr}</span>
         </Link>
       </div>
     </section>

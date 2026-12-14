@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { technicalSkillGroups } from "../data/technicalSkills";
+import { useLanguage } from "../hooks/useLanguage";
 import styles from "./TechStack.module.css";
 
 const technologyLogos: Record<string, string> = {
@@ -107,6 +108,7 @@ function TechnologyIcon({ logo, fallbackIcon: Icon }: TechnologyIconProps) {
 
 export default function TechStack() {
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const { t } = useLanguage();
   const modalRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
@@ -176,20 +178,21 @@ export default function TechStack() {
       <div className={styles.container}>
         <div className={styles.heading}>
           <div className={styles.headingCopy}>
-            <span className={styles.eyebrow}>WHAT I WORK WITH</span>
+            <span className={styles.eyebrow}>{t.techStack.eyebrow}</span>
             <h2 id="tech-stack-heading">
-              Tech <span className={styles.headingAccent}>Stack</span>
+              {t.techStack.headingPrefix}{" "}
+              <span className={styles.headingAccent}>
+                {t.techStack.headingAccent}
+              </span>
             </h2>
           </div>
-          <p className={styles.headingDescription}>
-            Teknologi Full Stack Development &amp; AI Engineering.
-          </p>
+          <p className={styles.headingDescription}>{t.techStack.description}</p>
         </div>
 
         <div
           className={styles.marquee}
           role="region"
-          aria-label={`Technology stack, ${marqueeTechnologies.length} technologies`}
+          aria-label={t.techStack.marqueeAriaLabel(marqueeTechnologies.length)}
           tabIndex={0}
         >
           <div className={styles.marqueeTrack}>
@@ -207,7 +210,7 @@ export default function TechStack() {
             aria-expanded={isModalOpen}
             onClick={() => setIsModalOpen(true)}
           >
-            Selengkapnya
+            {t.techStack.moreButton}
           </button>
         </div>
       </div>
@@ -232,18 +235,17 @@ export default function TechStack() {
           >
             <div className={styles.modalHeader}>
               <div>
-                <p className={styles.eyebrow}>TECHNOLOGY &amp; TOOLS</p>
-                <h2 id="tech-stack-modal-title">Keahlian Teknis &amp; Tools</h2>
+                <p className={styles.eyebrow}>{t.techStack.modal.eyebrow}</p>
+                <h2 id="tech-stack-modal-title">{t.techStack.modal.title}</h2>
                 <p id="tech-stack-modal-description">
-                  {marqueeTechnologies.length} teknologi dan tools dari
-                  project serta data portfolio.
+                  {t.techStack.modal.description(marqueeTechnologies.length)}
                 </p>
               </div>
               <button
                 ref={closeButtonRef}
                 type="button"
                 className={styles.modalClose}
-                aria-label="Tutup daftar keahlian"
+                aria-label={t.techStack.modal.closeAria}
                 onClick={() => setIsModalOpen(false)}
               >
                 <span aria-hidden="true">×</span>
@@ -253,7 +255,7 @@ export default function TechStack() {
             <div
               className={styles.modalContent}
               role="region"
-              aria-label="Daftar teknologi dan tools"
+              aria-label={t.techStack.modal.regionAria}
               tabIndex={0}
             >
               {technicalSkillGroups.map((group) => {

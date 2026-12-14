@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
 import { certificatesData, type Certificate } from "../data/certificates";
+import { useLanguage } from "../hooks/useLanguage";
 
 const loopedCertificates = [
   ...certificatesData,
@@ -20,8 +21,15 @@ const loopedCertificates = [
   ...certificatesData,
 ];
 
-const getCertificateUrl = (file?: string) =>
-  file ? file.split("/").map(encodeURIComponent).join("/") : "";
+const getCertificateUrl = (file?: string): string | null => {
+  const trimmed = file?.trim();
+  if (!trimmed) return null;
+  const encoded = trimmed
+    .split("/")
+    .map((segment) => encodeURIComponent(segment))
+    .join("/");
+  return encoded && encoded !== "/" ? encoded : null;
+};
 
 const getNextIndex = (
   index: number,
@@ -48,6 +56,7 @@ const getNextIndex = (
 
 export default function Certificates() {
   const prefersReducedMotion = useReducedMotion();
+  const { t } = useLanguage();
   const transitionDuration = prefersReducedMotion ? 0 : 1200;
   const [isMobile, setIsMobile] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(certificatesData.length);
@@ -133,6 +142,7 @@ export default function Certificates() {
   };
 
   const openPreview = (certificate: Certificate) => {
+    if (!getCertificateUrl(certificate.file)) return;
     setPreviewError(false);
     setIsPaused(true);
     setPreviewCertificate(certificate);
@@ -174,10 +184,10 @@ export default function Certificates() {
         >
           <div className="space-y-3">
             <span className="text-[10px] font-semibold tracking-[0.22em] text-[var(--theme-accent-foreground)] uppercase">
-              Certificates &amp; training
+              {t.certificates.eyebrow}
             </span>
             <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[var(--theme-text)] sm:text-3xl">
-              Sertifikat & Pelatihan
+              {t.certificates.heading}
             </h2>
           </div>
 
@@ -197,7 +207,7 @@ export default function Certificates() {
             <div
               className="-mx-3 overflow-hidden"
               role="region"
-              aria-label="Carousel sertifikat dan pelatihan"
+              aria-label={t.certificates.carouselAria}
               aria-roledescription="carousel"
             >
               <div
@@ -219,7 +229,7 @@ export default function Certificates() {
 
                   return (
                     <div
-                      key={`${certificate.file}-${idx}`}
+                      key={`${certificate.file ?? certificate.name}-${idx}`}
                       className="min-w-0"
                       aria-hidden={!isVisible || undefined}
                       inert={!isVisible}
@@ -262,7 +272,9 @@ export default function Certificates() {
                                   : "border-[var(--theme-border)] bg-[var(--theme-soft-surface)] text-[var(--theme-muted)]"
                               }`}
                             >
-                              {isCertification ? "SERTIFIKASI" : "PELATIHAN"}
+                              {isCertification
+                                ? t.certificates.badgeCertification
+                                : t.certificates.badgeTraining}
                             </span>
                             <h3 className="text-sm font-bold leading-snug text-[var(--theme-text)] sm:text-base">
                               {certificate.name}
@@ -282,31 +294,43 @@ export default function Certificates() {
                         </div>
 
                         <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-[var(--theme-border)] pt-3">
-                          <button
-                            type="button"
-                            onClick={() => openPreview(certificate)}
-                            className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3 text-xs font-semibold text-[var(--theme-on-accent)] transition-colors hover:bg-[var(--theme-pink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
-                          >
-                            <Eye size={14} aria-hidden="true" />
-                            Preview
-                          </button>
-                          <a
-                            href={certificateUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            aria-label={`Buka sertifikat ${certificate.name} di tab baru`}
-                            className="inline-flex min-h-10 w-10 items-center justify-center rounded-lg border border-[var(--theme-border-strong)] text-[var(--theme-text)] transition-colors hover:bg-[var(--theme-soft-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
-                          >
-                            <ExternalLink size={15} aria-hidden="true" />
-                          </a>
-                          <a
-                            href={certificateUrl}
-                            download
-                            aria-label={`Unduh sertifikat ${certificate.name}`}
-                            className="inline-flex min-h-10 w-10 items-center justify-center rounded-lg border border-[var(--theme-border-strong)] text-[var(--theme-text)] transition-colors hover:bg-[var(--theme-soft-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
-                          >
-                            <Download size={15} aria-hidden="true" />
-                          </a>
+                          {certificateUrl ? (
+                            <>
+                              <button
+                                type="button"
+                                onClick={() => openPreview(certificate)}
+                                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3 text-xs font-semibold text-[var(--theme-on-accent)] transition-colors hover:bg-[var(--theme-pink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+                              >
+                                <Eye size={14} aria-hidden="true" />
+                                {t.certificates.previewButton}
+                              </button>
+                              <a
+                                href={certificateUrl}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                aria-label={t.certificates.openNewTabAria(
+                                  certificate.name,
+                                )}
+                                className="inline-flex min-h-10 w-10 items-center justify-center rounded-lg border border-[var(--theme-border-strong)] text-[var(--theme-text)] transition-colors hover:bg-[var(--theme-soft-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+                              >
+                                <ExternalLink size={15} aria-hidden="true" />
+                              </a>
+                              <a
+                                href={certificateUrl}
+                                download
+                                aria-label={t.certificates.downloadAria(
+                                  certificate.name,
+                                )}
+                                className="inline-flex min-h-10 w-10 items-center justify-center rounded-lg border border-[var(--theme-border-strong)] text-[var(--theme-text)] transition-colors hover:bg-[var(--theme-soft-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+                              >
+                                <Download size={15} aria-hidden="true" />
+                              </a>
+                            </>
+                          ) : (
+                            <span className="inline-flex min-h-10 items-center text-xs text-[var(--theme-muted)]">
+                              {t.certificates.unavailableLabel}
+                            </span>
+                          )}
                         </div>
                       </motion.article>
                     </div>
@@ -327,7 +351,7 @@ export default function Certificates() {
                 <button
                   type="button"
                   onClick={() => move(-1)}
-                  aria-label="Sertifikat sebelumnya"
+                  aria-label={t.certificates.prevAria}
                   className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--theme-border-strong)] bg-[var(--theme-surface)] text-[var(--theme-accent-foreground)] transition-colors hover:border-[var(--theme-accent)] hover:bg-[var(--theme-accent-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
                 >
                   <ChevronLeft size={20} />
@@ -335,7 +359,7 @@ export default function Certificates() {
                 <button
                   type="button"
                   onClick={() => move(1)}
-                  aria-label="Sertifikat berikutnya"
+                  aria-label={t.certificates.nextAria}
                   className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-[var(--theme-border-strong)] bg-[var(--theme-surface)] text-[var(--theme-accent-foreground)] transition-colors hover:border-[var(--theme-accent)] hover:bg-[var(--theme-accent-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
                 >
                   <ChevronRight size={20} />
@@ -372,28 +396,34 @@ export default function Certificates() {
                 {previewCertificate.name}
               </h2>
               <div className="flex shrink-0 items-center gap-2">
-                <a
-                  href={previewUrl ?? undefined}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--theme-border-strong)] px-3 text-xs font-medium text-[var(--theme-text)] hover:bg-[var(--theme-soft-surface)]"
-                >
-                  Buka PDF
-                  <ExternalLink size={14} aria-hidden="true" />
-                </a>
-                <a
-                  href={previewUrl ?? undefined}
-                  download
-                  aria-label={`Unduh sertifikat ${previewCertificate.name}`}
-                  className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--theme-border-strong)] text-[var(--theme-text)] hover:bg-[var(--theme-soft-surface)]"
-                >
-                  <Download size={16} aria-hidden="true" />
-                </a>
+                {previewUrl && (
+                  <>
+                    <a
+                      href={previewUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-[var(--theme-border-strong)] px-3 text-xs font-medium text-[var(--theme-text)] hover:bg-[var(--theme-soft-surface)]"
+                    >
+                      {t.certificates.dialog.openPdf}
+                      <ExternalLink size={14} aria-hidden="true" />
+                    </a>
+                    <a
+                      href={previewUrl}
+                      download
+                      aria-label={t.certificates.downloadAria(
+                        previewCertificate.name,
+                      )}
+                      className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--theme-border-strong)] text-[var(--theme-text)] hover:bg-[var(--theme-soft-surface)]"
+                    >
+                      <Download size={16} aria-hidden="true" />
+                    </a>
+                  </>
+                )}
                 <button
                   ref={dialogCloseRef}
                   type="button"
                   onClick={closePreview}
-                  aria-label="Tutup preview sertifikat"
+                  aria-label={t.certificates.dialog.closeAria}
                   className="inline-flex h-11 w-11 items-center justify-center rounded-lg text-[var(--theme-text)] hover:bg-[var(--theme-soft-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
                 >
                   <X size={18} />
@@ -401,26 +431,30 @@ export default function Certificates() {
               </div>
             </div>
             <div className="relative min-h-0 flex-1 bg-[var(--theme-soft-surface)]">
-              {previewError ? (
+              {previewError || !previewUrl ? (
                 <div className="flex h-full flex-col items-center justify-center gap-4 p-6 text-center">
                   <p className="text-sm text-[var(--theme-muted)]">
-                    Preview PDF tidak dapat dimuat. Buka dokumen asli untuk melihat sertifikat.
+                    {t.certificates.dialog.errorText}
                   </p>
-                  <a
-                    href={previewUrl ?? undefined}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--theme-accent)] px-4 text-sm font-semibold text-[var(--theme-on-accent)]"
-                  >
-                    Buka sertifikat
-                    <ExternalLink size={15} aria-hidden="true" />
-                  </a>
+                  {previewUrl && (
+                    <a
+                      href={previewUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--theme-accent)] px-4 text-sm font-semibold text-[var(--theme-on-accent)]"
+                    >
+                      {t.certificates.dialog.openCertificate}
+                      <ExternalLink size={15} aria-hidden="true" />
+                    </a>
+                  )}
                 </div>
               ) : (
                 <iframe
-                  key={previewCertificate.file}
-                  src={previewUrl ?? undefined}
-                  title={`Preview ${previewCertificate.name}`}
+                  key={previewUrl}
+                  src={previewUrl}
+                  title={t.certificates.dialog.iframeTitle(
+                    previewCertificate.name,
+                  )}
                   className="h-full w-full border-0"
                   onError={() => setPreviewError(true)}
                 />

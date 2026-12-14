@@ -8,11 +8,13 @@ import { ArrowRight, Mail, Medal } from "lucide-react";
 import Image from "next/image";
 import { motion, useReducedMotion } from "framer-motion";
 import { useHasHydrated } from "../hooks/useHasHydrated";
+import { useLanguage } from "../hooks/useLanguage";
 
 export default function Hero() {
   const prefersReducedMotion = useReducedMotion();
   const [typedTitle, setTypedTitle] = useState("");
   const hasHydrated = useHasHydrated();
+  const { t } = useLanguage();
   const useStaticTitle = hasHydrated && prefersReducedMotion === true;
 
   useEffect(() => {
@@ -47,7 +49,7 @@ export default function Hero() {
         <div className="lg:col-span-7 flex flex-col items-start gap-7 relative z-10">
           <div className="inline-flex items-center gap-3 text-[10px] font-semibold tracking-[0.2em] text-[var(--theme-accent-foreground)] uppercase sm:text-xs">
             <span className="h-px w-8 bg-[var(--theme-accent)]" />
-            Portfolio · 2026
+            {t.hero.eyebrow}
           </div>
 
           <div className="space-y-4">
@@ -72,7 +74,7 @@ export default function Hero() {
           </div>
 
           <p className="max-w-2xl text-sm leading-7 text-[var(--theme-muted)] sm:text-base">
-            {personalData.bio}
+            {t.hero.bio}
           </p>
 
           <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -92,20 +94,23 @@ export default function Hero() {
               }}
               className="group inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--theme-accent)] px-5 py-3 text-sm font-semibold text-[var(--theme-on-accent)] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--theme-pink)]"
             >
-              Projek Saya
+              {t.hero.ctaProjects}
               <ArrowRight size={15} className="transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
             <Link
               href="#contact"
               className="inline-flex min-h-11 items-center rounded-full px-5 py-3 text-sm font-medium text-[var(--theme-muted)] transition-colors hover:text-[var(--theme-text)]"
             >
-              kontak
+              {t.hero.ctaContact}
             </Link>
           </div>
 
           <motion.div
             role="group"
-            aria-label={`Pencapaian akademik: Lulusan Terbaik, Fakultas Ilmu Komputer, Universitas Pamulang, IPK ${personalData.education.gpa}, ${personalData.education.year}`}
+            aria-label={t.hero.award.ariaLabel(
+              personalData.education.gpa,
+              personalData.education.year,
+            )}
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={prefersReducedMotion ? undefined : { opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.3 }}
@@ -116,19 +121,19 @@ export default function Hero() {
             </span>
             <span className="min-w-0">
               <span className="block text-sm font-semibold text-[var(--theme-text)]">
-                Lulusan Terbaik · {personalData.education.year}
+                {t.hero.award.title} · {personalData.education.year}
               </span>
               <span className="mt-0.5 block text-xs leading-relaxed text-[var(--theme-muted)]">
-                Fakultas Ilmu Komputer · Universitas Pamulang
+                {t.hero.award.faculty} · {personalData.education.institution}
               </span>
               <span className="mt-0.5 block text-[11px] font-medium text-[var(--theme-award)]">
-                IPK {personalData.education.gpa}
+                {t.hero.award.gpaLabel} {personalData.education.gpa}
               </span>
             </span>
           </motion.div>
 
           <div className="flex w-full max-w-xl items-center gap-4 border-t border-[var(--theme-border)] pt-5">
-            <span className="text-[10px] tracking-[0.18em] text-[var(--theme-muted)] uppercase">Find me</span>
+            <span className="text-[10px] tracking-[0.18em] text-[var(--theme-muted)] uppercase">{t.hero.findMe}</span>
             <div className="flex items-center gap-3">
               <a
                 href={personalData.socials.github}
@@ -194,7 +199,7 @@ export default function Hero() {
           <div className="absolute bottom-7 right-0 z-20 flex items-center gap-3 rounded-2xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-4 py-3 shadow-lg shadow-[var(--theme-shadow)] backdrop-blur-md sm:right-4 lg:right-0">
             <div className="h-2 w-2 rounded-full bg-[var(--theme-accent)]" />
             <div>
-              <p className="text-xs font-semibold text-[var(--theme-text)]">Open to Work</p>
+              <p className="text-xs font-semibold text-[var(--theme-text)]">{t.hero.openToWork}</p>
               <p className="text-[10px] text-[var(--theme-muted)]">FULL STACK · AI ENGINEER</p>
             </div>
           </div>

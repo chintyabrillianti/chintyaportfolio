@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { ProjectPreviewSlide } from "../data/projectDetails";
+import { useLanguage } from "../hooks/useLanguage";
 
 type ProjectPreviewGalleryProps = {
   slides: ProjectPreviewSlide[];
@@ -18,6 +19,7 @@ export default function ProjectPreviewGallery({
   const [activeIndex, setActiveIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const prefersReducedMotion = useReducedMotion();
+  const { t } = useLanguage();
 
   if (slides.length === 0) return null;
 
@@ -56,8 +58,8 @@ export default function ProjectPreviewGallery({
   return (
     <div
       role="region"
-      aria-roledescription="karosel"
-      aria-label={`Galeri pratinjau ${projectTitle}`}
+      aria-roledescription={t.projectDetail.gallery.roleDescription}
+      aria-label={t.projectDetail.gallery.galleryAria(projectTitle)}
       tabIndex={0}
       onKeyDown={handleKeyDown}
       className="rounded-3xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[var(--theme-accent)]"
@@ -97,7 +99,7 @@ export default function ProjectPreviewGallery({
             type="button"
             onClick={() => goToIndex(safeIndex - 1, -1)}
             disabled={!hasMultiple}
-            aria-label="Gambar sebelumnya"
+            aria-label={t.projectDetail.gallery.prevAria}
             className="absolute left-2.5 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#0b0b10]/70 text-white shadow-md backdrop-blur-md transition hover:border-[var(--theme-accent)] hover:bg-[#0b0b10]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)] disabled:cursor-default disabled:opacity-35 sm:left-4"
           >
             <ChevronLeft size={20} aria-hidden="true" />
@@ -107,7 +109,7 @@ export default function ProjectPreviewGallery({
             type="button"
             onClick={() => goToIndex(safeIndex + 1, 1)}
             disabled={!hasMultiple}
-            aria-label="Gambar berikutnya"
+            aria-label={t.projectDetail.gallery.nextAria}
             className="absolute right-2.5 top-1/2 z-10 inline-flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-[#0b0b10]/70 text-white shadow-md backdrop-blur-md transition hover:border-[var(--theme-accent)] hover:bg-[#0b0b10]/90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)] disabled:cursor-default disabled:opacity-35 sm:right-4"
           >
             <ChevronRight size={20} aria-hidden="true" />
@@ -118,7 +120,10 @@ export default function ProjectPreviewGallery({
           <span>{currentSlide.caption}</span>
           <span
             className="shrink-0 font-medium tabular-nums tracking-[0.14em] text-[var(--theme-accent)]"
-            aria-label={`Gambar ${safeIndex + 1} dari ${slides.length}`}
+            aria-label={t.projectDetail.gallery.counterAria(
+              safeIndex + 1,
+              slides.length,
+            )}
             aria-live="polite"
             aria-atomic="true"
           >
@@ -130,7 +135,7 @@ export default function ProjectPreviewGallery({
 
       {hasMultiple && (
         <div
-          aria-label={`Pilih gambar pratinjau ${projectTitle}`}
+          aria-label={t.projectDetail.gallery.selectAria(projectTitle)}
           className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 md:grid-cols-5"
         >
           {slides.map((slide, index) => {
@@ -143,7 +148,10 @@ export default function ProjectPreviewGallery({
                 onClick={() =>
                   goToIndex(index, index >= safeIndex ? 1 : -1)
                 }
-                aria-label={`Lihat gambar ${index + 1}: ${slide.caption}`}
+                aria-label={t.projectDetail.gallery.thumbnailAria(
+                  index + 1,
+                  slide.caption,
+                )}
                 aria-current={isActive ? "true" : undefined}
                 className={`group relative overflow-hidden rounded-xl border bg-[#0b0b10] p-1 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)] ${
                   isActive

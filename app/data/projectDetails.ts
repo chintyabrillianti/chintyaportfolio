@@ -7,6 +7,8 @@ export type ProjectPreviewSlide = {
 };
 
 type ProjectDetailContent = {
+  shortTitle?: string;
+  disclaimer?: string;
   category: string;
   overview: string;
   goal: string;
@@ -15,8 +17,10 @@ type ProjectDetailContent = {
   features: { title: string; description: string }[];
   contributions: string[];
   faqs: { question: string; answer: string }[];
+  showOverviewSection?: boolean;
   showFeaturesSection?: boolean;
   showContributionSection?: boolean;
+  showFaqSection?: boolean;
   previewGallery?: ProjectPreviewSlide[];
 };
 
@@ -332,6 +336,121 @@ const projectDetailContent = {
       },
     ],
   },
+  leekuanyewai: {
+    shortTitle: "LeeKuanYewAI",
+    category: "AI Engineering / Retrieval-Augmented Generation (RAG)",
+    overview:
+      "Chatbot historis berbasis AI yang terinspirasi dari Lee Kuan Yew, dirancang untuk menjawab pertanyaan menggunakan materi sejarah berbasis sumber melalui Retrieval-Augmented Generation (RAG).",
+    disclaimer:
+      "Catatan: Ini merupakan simulasi historis berbasis AI, bukan Lee Kuan Yew maupun representasi resmi dari pandangannya.",
+    goal:
+      "Menghadirkan tanya jawab berbasis materi sejarah yang terhubung langsung ke sumber menggunakan pencarian semantik, sitasi tingkat sumber dan paragraf, serta validasi bukti.",
+    challenge:
+      "Menjawab pertanyaan sejarah tanpa klaim yang tidak berdasar atau mengarang informasi membutuhkan mekanisme retrieval yang relevan, sitasi yang dapat diverifikasi, serta pengaman agar respons hanya dihasilkan ketika bukti pendukung valid.",
+    solution:
+      "Membangun sistem RAG dengan Python 3.13, backend FastAPI, dan antarmuka chatbot Streamlit yang menggabungkan ChromaDB, Gemini Embedding (gemini-embedding-001), dan Google Gemini API (google-genai), didukung ekstraksi dokumen dengan PyMuPDF, BeautifulSoup4, dan Requests, sitasi tingkat sumber dan paragraf, validasi bukti dengan pengaman fail-closed, serta evaluasi retrieval dan kualitas jawaban menggunakan RAGAS dan evaluasi kustom.",
+    showOverviewSection: false,
+    showFeaturesSection: false,
+    showContributionSection: false,
+    showFaqSection: false,
+    previewGallery: [
+      {
+        src: "/projects/leekuanyewai-main.png",
+        alt: "Tangkapan layar antarmuka utama chatbot LeeKuanYewAI di Streamlit",
+        caption: "Antarmuka utama Streamlit LeeKuanYewAI dengan pengaturan Top K dan maksimum konteks",
+      },
+      {
+        src: "/projects/leekuanyewai-chat.png",
+        alt: "Tangkapan layar proses pengambilan bukti historis pada chatbot LeeKuanYewAI",
+        caption: "Alur tanya jawab saat mengambil bukti sejarah pendukung untuk pertanyaan pengguna",
+      },
+      {
+        src: "/projects/leekuanyewai-chat-citations.png",
+        alt: "Tangkapan layar jawaban LeeKuanYewAI dengan sitasi sumber dan paragraf yang tervalidasi",
+        caption: "Respons berbasis sumber lengkap dengan sitasi tingkat sumber/paragraf dan status validasi sitasi",
+      },
+    ],
+    features: [
+      {
+        title: "Retrieval-Augmented Generation (RAG)",
+        description:
+          "Menghasilkan jawaban atas pertanyaan sejarah dengan mengambil konteks relevan terlebih dahulu dari materi sumber sebelum menyusun respons.",
+      },
+      {
+        title: "Pencarian Semantik dengan Gemini Embedding",
+        description:
+          "Menggunakan Gemini Embedding (gemini-embedding-001) untuk merepresentasikan teks ke dalam vektor semantik agar pencarian konteks lebih tepat makna.",
+      },
+      {
+        title: "Penyimpanan Vektor ChromaDB",
+        description:
+          "Menyimpan dan mengindeks embedding materi sejarah di ChromaDB untuk pencarian vektor yang cepat dan terstruktur.",
+      },
+      {
+        title: "Pembuatan Jawaban Berbasis Gemini",
+        description:
+          "Memanfaatkan Google Gemini API (google-genai) untuk menyusun respons historis berdasarkan konteks sumber yang berhasil diambil.",
+      },
+      {
+        title: "Sitasi Tingkat Sumber dan Paragraf",
+        description:
+          "Menyertakan referensi hingga tingkat dokumen sumber dan segmen paragraf agar setiap pernyataan pada jawaban dapat ditelusuri kembali.",
+      },
+      {
+        title: "Validasi Bukti & Pengaman Fail-Closed",
+        description:
+          "Memverifikasi kecukupan bukti pendukung sebelum menampilkan jawaban serta menerapkan pengaman fail-closed ketika bukti atau sitasi tidak terpenuhi.",
+      },
+      {
+        title: "Antarmuka Chatbot Streamlit",
+        description:
+          "Menyediakan UI percakapan interaktif berbasis Streamlit lengkap dengan kontrol parameter retrieval seperti Collection name, Top K, dan maksimum konteks.",
+      },
+      {
+        title: "Backend FastAPI",
+        description:
+          "Menangani orkestrasi layanan retrieval, validasi bukti, dan generasi respons melalui backend API berbasis FastAPI.",
+      },
+      {
+        title: "Evaluasi Retrieval dan Kualitas Jawaban",
+        description:
+          "Mengukur kinerja retrieval dan mutu jawaban yang dihasilkan menggunakan framework RAGAS serta evaluasi kustom.",
+      },
+    ],
+    contributions: [],
+    faqs: [
+      {
+        question: "Apa itu LeeKuanYewAI?",
+        answer:
+          "LeeKuanYewAI adalah chatbot historis berbasis AI yang terinspirasi dari Lee Kuan Yew, dirancang untuk menjawab pertanyaan menggunakan materi sejarah berbasis sumber melalui pendekatan Retrieval-Augmented Generation (RAG).",
+      },
+      {
+        question: "Apakah LeeKuanYewAI mewakili Lee Kuan Yew secara resmi?",
+        answer:
+          "Tidak. LeeKuanYewAI merupakan simulasi historis berbasis AI, bukan Lee Kuan Yew maupun representasi resmi dari pandangannya.",
+      },
+      {
+        question: "Bagaimana cara kerja RAG, Gemini Embedding, dan ChromaDB pada sistem ini?",
+        answer:
+          "Materi sejarah diindeks ke dalam vektor menggunakan Gemini Embedding (gemini-embedding-001) dan disimpan di ChromaDB. Saat pengguna mengajukan pertanyaan, sistem mencari potongan konteks yang paling relevan secara semantik lalu meneruskannya ke Google Gemini API (google-genai) untuk menyusun jawaban.",
+      },
+      {
+        question: "Bagaimana sistem menjaga agar jawaban tetap berbasis sumber?",
+        answer:
+          "LeeKuanYewAI menerapkan sitasi tingkat sumber dan paragraf serta validasi bukti dengan pengaman fail-closed agar respons tetap merujuk pada bukti historis yang valid.",
+      },
+      {
+        question: "Teknologi apa saja yang digunakan dalam LeeKuanYewAI?",
+        answer:
+          "Proyek ini dibangun dengan Python 3.13, FastAPI, Streamlit, Google Gemini API (google-genai), Gemini Embedding (gemini-embedding-001), ChromaDB, PyMuPDF, BeautifulSoup4, Requests, serta RAGAS dan evaluasi kustom.",
+      },
+      {
+        question: "Bagaimana kualitas retrieval dan jawaban dievaluasi?",
+        answer:
+          "Kualitas retrieval dan jawaban dievaluasi menggunakan RAGAS serta skema evaluasi kustom.",
+      },
+    ],
+  },
 } satisfies Record<string, ProjectDetailContent>;
 
 type ProjectId = keyof typeof projectDetailContent;
@@ -348,10 +467,12 @@ export function getProjectDetail(slug: string) {
 
   return {
     ...project,
-    shortTitle: project.id.toUpperCase(),
+    shortTitle: detail.shortTitle ?? project.id.toUpperCase(),
     ...detail,
+    showOverviewSection: detail.showOverviewSection ?? true,
     showFeaturesSection: detail.showFeaturesSection ?? true,
     showContributionSection: detail.showContributionSection ?? true,
+    showFaqSection: detail.showFaqSection ?? true,
   };
 }
 

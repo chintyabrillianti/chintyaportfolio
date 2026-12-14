@@ -23,10 +23,12 @@ import {
   ChevronRight,
 } from "lucide-react";
 import { motion, useReducedMotion } from "framer-motion";
+import { useLanguage } from "../hooks/useLanguage";
 import styles from "./TechStack.module.css";
 
 export default function About() {
   const prefersReducedMotion = useReducedMotion();
+  const { t } = useLanguage();
 
   return (
     <section
@@ -42,7 +44,7 @@ export default function About() {
           className="space-y-6"
         >
           <p className="text-xs font-semibold tracking-[0.2em] text-[var(--theme-accent-foreground)] uppercase">
-            About Me
+            {t.about.eyebrow}
           </p>
           <h2 className="text-3xl font-semibold tracking-[-0.04em] text-[var(--theme-text)] sm:text-4xl">
             {personalData.name}
@@ -51,7 +53,7 @@ export default function About() {
             {personalData.title}
           </p>
           <p className="max-w-2xl text-base leading-[1.9] text-[var(--theme-muted)]">
-            {personalData.bio}
+            {t.hero.bio}
           </p>
         </motion.div>
 
@@ -72,10 +74,10 @@ export default function About() {
             />
             <div className="absolute bottom-4 left-4 flex flex-wrap items-center gap-3 rounded-xl border border-[var(--theme-border)] bg-[var(--theme-surface)] px-4 py-3 shadow-sm">
               <span className="text-[10px] font-semibold tracking-[0.18em] text-[var(--theme-accent-foreground)]">
-                BEYOND THE CODE.
+                {t.about.beyondCode}
               </span>
               <span className="text-sm text-[var(--theme-muted)]">
-                {personalData.education.year} · Informatika
+                {t.about.majorTag(personalData.education.year)}
               </span>
             </div>
           </div>
@@ -87,6 +89,7 @@ export default function About() {
 
 export function Education() {
   const prefersReducedMotion = useReducedMotion();
+  const { t } = useLanguage();
   const interestAreas = [
     { label: "Full Stack Developer", icon: Code2 },
     { label: "AI Engineer", icon: Workflow },
@@ -113,13 +116,13 @@ export function Education() {
         >
           <div className="space-y-1.5">
             <p className="text-[10px] font-semibold tracking-[0.22em] text-[var(--theme-accent-foreground)] uppercase">
-              Education &amp; achievements
+              {t.about.education.eyebrow}
             </p>
             <h2 className="text-2xl font-semibold tracking-[-0.04em] text-[var(--theme-text)] sm:text-[1.8rem]">
-              Pendidikan<span className="text-[var(--theme-accent-foreground)]">.</span>
+              {t.about.education.heading}<span className="text-[var(--theme-accent-foreground)]">.</span>
             </h2>
             <p className="text-sm text-[var(--theme-muted)]">
-              Pendidikan dan penghargaan kecil-kecilan dulu
+              {t.about.education.subtitle}
             </p>
           </div>
 
@@ -139,13 +142,13 @@ export function Education() {
                 </span>
                 <div className={styles.profileCardCopy}>
                   <div className={styles.profileLabelRow}>
-                    <span className={styles.profileLabel}>Education</span>
+                    <span className={styles.profileLabel}>{t.about.education.cardLabel}</span>
                     <span className={styles.profileYear}>
                       {personalData.education.year}
                     </span>
                   </div>
                   <h3 id="education-profile-title">
-                    {personalData.education.degree}
+                    {t.about.education.degree}
                   </h3>
                   <p>{personalData.education.institution}</p>
                 </div>
@@ -157,11 +160,11 @@ export function Education() {
               <div className={styles.educationProfileFooter}>
                 <span className={styles.profileMeta}>
                   <CalendarDays size={13} aria-hidden="true" />
-                  Class of {personalData.education.year}
+                  {t.about.education.classOf(personalData.education.year)}
                 </span>
                 <span className={styles.completedStatus}>
                   <Check size={13} aria-hidden="true" />
-                  Graduated / Completed
+                  {t.about.education.completedStatus}
                 </span>
               </div>
             </motion.article>
@@ -180,19 +183,19 @@ export function Education() {
                   <Medal size={20} aria-hidden="true" />
                 </span>
                 <div className={styles.profileCardCopy}>
-                  <span className={styles.profileLabel}>Academic Award</span>
-                  <h3 id="award-profile-title">Lulusan Terbaik</h3>
+                  <span className={styles.profileLabel}>{t.about.education.awardLabel}</span>
+                  <h3 id="award-profile-title">{t.about.education.awardTitle}</h3>
                   <p>
-                    Fakultas Ilmu Komputer
+                    {t.about.education.faculty}
                     <span className={styles.supportingDivider}> · </span>
-                    Universitas Pamulang
+                    {personalData.education.institution}
                   </p>
                   <span className={styles.profileMeta}>
-                    Class of {personalData.education.year}
+                    {t.about.education.classOf(personalData.education.year)}
                   </span>
                 </div>
                 <div className={styles.awardScore}>
-                  <span className={styles.scoreLabel}>IPK</span>
+                  <span className={styles.scoreLabel}>{t.about.education.gpaLabel}</span>
                   <span className={styles.scoreValue}>
                     <strong>{gpa}</strong>
                     <span>/ {maximumGpa}</span>
@@ -202,10 +205,10 @@ export function Education() {
                     target="_blank"
                     rel="noopener noreferrer"
                     className={styles.achievementCertificateButton}
-                    aria-label="Lihat sertifikat penghargaan Lulusan Terbaik dalam tab baru"
+                    aria-label={t.about.education.viewCertificateAria}
                   >
                     <FileCheck2 size={14} aria-hidden="true" />
-                    Lihat Sertifikat
+                    {t.about.education.viewCertificate}
                     <ArrowUpRight size={14} aria-hidden="true" />
                   </a>
                 </div>
@@ -216,7 +219,7 @@ export function Education() {
           <div className={styles.interestTagsSection}>
             <div className={styles.interestTagsHeading}>
               <Layers3 size={16} aria-hidden="true" />
-              <h3>Areas of Interest</h3>
+              <h3>{t.about.education.areasOfInterest}</h3>
             </div>
             <ul className={styles.interestTags}>
               {interestAreas.map(({ label, icon: InterestIcon }) => (
@@ -247,6 +250,7 @@ export function TechnicalStackCarousel({
   showSkillList = true,
 }: TechnicalStackCarouselProps) {
   const prefersReducedMotion = useReducedMotion();
+  const { t } = useLanguage();
   const [localActiveIndex, setLocalActiveIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const activeIndex = controlledActiveIndex ?? localActiveIndex;
@@ -296,17 +300,19 @@ export function TechnicalStackCarousel({
       >
         <div className="space-y-3">
           <span className="text-[10px] font-semibold tracking-[0.22em] text-[var(--theme-accent-foreground)] uppercase">
-            Technology stack
+            {t.about.technicalStackCarousel.eyebrow}
           </span>
           <h2 className="text-2xl font-semibold tracking-[-0.03em] text-[var(--theme-text)] sm:text-3xl">
-            Keahlian Teknis & Tools
+            {t.about.technicalStackCarousel.heading}
           </h2>
         </div>
 
         <div
           className={styles.aboutStack}
           role="region"
-          aria-label={`Carousel ${technicalSkillGroups.length} kategori keahlian teknis`}
+          aria-label={t.about.technicalStackCarousel.carouselAria(
+            technicalSkillGroups.length,
+          )}
           aria-roledescription="carousel"
           onMouseEnter={() => setIsPaused(true)}
           onMouseLeave={(event) =>
@@ -339,7 +345,11 @@ export function TechnicalStackCarousel({
                   type="button"
                   key={group.title}
                   className={`${styles.aboutStackCard} ${positionClass}`}
-                  aria-label={`${group.title}${featured ? ", card aktif" : ", jadikan card aktif"}`}
+                  aria-label={`${group.title}${
+                    featured
+                      ? t.about.technicalStackCarousel.activeCardSuffix
+                      : t.about.technicalStackCarousel.inactiveCardSuffix
+                  }`}
                   aria-pressed={featured}
                   onClick={() => setActiveIndex(index)}
                 >
@@ -357,7 +367,9 @@ export function TechnicalStackCarousel({
                       ))
                     ) : (
                       <span className={styles.aboutStackSkill}>
-                        {group.skills.length} skills
+                        {t.about.technicalStackCarousel.skillsCount(
+                          group.skills.length,
+                        )}
                       </span>
                     )}
                   </span>
@@ -374,14 +386,14 @@ export function TechnicalStackCarousel({
             <div className={styles.aboutButtons}>
               <button
                 type="button"
-                aria-label="Kategori sebelumnya"
+                aria-label={t.about.technicalStackCarousel.prevCategoryAria}
                 onClick={() => move(-1)}
               >
                 <ChevronLeft size={18} />
               </button>
               <button
                 type="button"
-                aria-label="Kategori berikutnya"
+                aria-label={t.about.technicalStackCarousel.nextCategoryAria}
                 onClick={() => move(1)}
               >
                 <ChevronRight size={18} />

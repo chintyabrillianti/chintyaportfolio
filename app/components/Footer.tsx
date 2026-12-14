@@ -1,7 +1,11 @@
+"use client";
+
 import { personalData } from "../data/portfolioData";
+import { useLanguage } from "../hooks/useLanguage";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const { t } = useLanguage();
 
   return (
     <footer className="border-t border-[var(--theme-border)] bg-[var(--theme-background)] py-8">
@@ -15,7 +19,7 @@ export default function Footer() {
 
         <div className="text-xs text-[var(--theme-muted)]">
           <p>
-            &copy; {currentYear} {personalData.name}. All rights reserved.
+            &copy; {currentYear} {personalData.name}. {t.footer.rightsReserved}
           </p>
         </div>
       </div>

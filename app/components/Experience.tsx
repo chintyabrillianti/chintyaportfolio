@@ -4,6 +4,7 @@ import { useRef } from "react";
 import { experiencesData } from "../data/portfolioData";
 import { Calendar } from "lucide-react";
 import { useHasHydrated } from "../hooks/useHasHydrated";
+import { useLanguage } from "../hooks/useLanguage";
 import {
   motion,
   useReducedMotion,
@@ -14,6 +15,7 @@ import {
 export default function Experience() {
   const prefersReducedMotion = useReducedMotion();
   const hasHydrated = useHasHydrated();
+  const { t } = useLanguage();
   const useStaticMotion = hasHydrated && prefersReducedMotion === true;
   const timelineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({
@@ -35,10 +37,10 @@ export default function Experience() {
         <div className="space-y-12">
           <div className="space-y-3">
             <p className="text-[10px] font-semibold tracking-[0.22em] text-[var(--theme-accent-foreground)] uppercase">
-              Career path
+              {t.experience.eyebrow}
             </p>
             <h2 className="text-3xl font-semibold tracking-[-0.04em] text-[var(--theme-text)] sm:text-4xl">
-              Pengalaman Kerja
+              {t.experience.heading}
             </h2>
           </div>
 
@@ -57,7 +59,9 @@ export default function Experience() {
                 />
               )}
             </div>
-            {experiencesData.map((exp, idx) => (
+            {experiencesData.map((exp, idx) => {
+              const localizedExp = t.experience.items[idx];
+              return (
               <motion.article
                 key={`${exp.company}-${exp.period}`}
                 initial={useStaticMotion ? false : { opacity: 0, y: 16 }}
@@ -74,7 +78,7 @@ export default function Experience() {
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-xs tracking-wide text-[var(--theme-muted)]">
                     <Calendar size={14} className="text-[var(--theme-accent-foreground)]" aria-hidden="true" />
-                    {exp.period}
+                    {localizedExp?.period ?? exp.period}
                   </div>
                   <h3 className="pt-1 text-lg font-semibold leading-snug text-[var(--theme-text)] sm:text-xl">
                     {exp.position}
@@ -82,10 +86,11 @@ export default function Experience() {
                   <p className="text-sm font-medium text-[var(--theme-accent-foreground)]">{exp.company}</p>
                 </div>
                 <p className="text-sm leading-[1.85] text-[var(--theme-muted)] sm:border-l sm:border-[var(--theme-border)] sm:pl-6">
-                  {exp.description}
+                  {localizedExp?.description ?? exp.description}
                 </p>
               </motion.article>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
