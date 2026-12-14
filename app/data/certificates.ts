@@ -8,6 +8,13 @@ export type Certificate = {
 
 export const certificatesData: Certificate[] = [
   {
+    name: "AI Engineer for Millennial",
+    organization: "Micro Skill — Pusat Pengembangan Literasi Digital (Komdigi)",
+    year: "2026",
+    file: "/certificates/Sertifikat_CHINTYA AYU BRILLIANTI_AI Engineer For Milenial (1).pdf",
+    category: "training",
+  },
+  {
     name: "IT – AI Agent for Programming",
     organization: "IBM SkillsBuild",
     year: "2026",

@@ -205,7 +205,7 @@ export default function Certificates() {
             }}
           >
             <div
-              className="-mx-3 overflow-hidden"
+              className="-mx-2 overflow-hidden py-1.5"
               role="region"
               aria-label={t.certificates.carouselAria}
               aria-roledescription="carousel"
@@ -243,65 +243,62 @@ export default function Certificates() {
                       }}
                     >
                       <motion.article
-                        whileHover={prefersReducedMotion ? undefined : { y: -3 }}
-                        className={`mx-3 flex h-[310px] flex-col rounded-2xl border bg-[var(--theme-surface)] p-3 shadow-[0_12px_32px_var(--theme-shadow)] transition-colors sm:p-4 md:h-[270px] ${
+                        whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+                        className={`mx-2 flex h-full min-h-[168px] flex-col justify-between rounded-2xl border bg-[var(--theme-surface)] p-3.5 shadow-[0_10px_26px_var(--theme-shadow)] transition-colors sm:p-4 ${
                           isCertification
                             ? "border-[var(--theme-accent)] hover:border-[var(--theme-accent-foreground)]"
                             : "border-[var(--theme-border)] hover:border-[var(--theme-accent)]"
                         }`}
                       >
-                        <div className="flex min-h-[122px] items-start gap-3 md:min-h-[100px]">
+                        <div className="flex items-start gap-3">
                           <div
-                            className={`shrink-0 rounded-xl p-2 ${
+                            className={`grid h-9 w-9 shrink-0 place-items-center rounded-xl border ${
                               isCertification
-                                ? "bg-[var(--theme-accent-soft)] text-[var(--theme-accent-foreground)]"
-                                : "bg-[var(--theme-soft-surface)] text-[var(--theme-muted)]"
+                                ? "border-[var(--theme-border)] bg-[var(--theme-accent-soft)] text-[var(--theme-accent-foreground)]"
+                                : "border-[var(--theme-border)] bg-[var(--theme-soft-surface)] text-[var(--theme-muted)]"
                             }`}
                           >
                             {isCertification ? (
-                              <BadgeCheck size={18} />
+                              <BadgeCheck size={17} aria-hidden="true" />
                             ) : (
-                              <BookOpenCheck size={18} />
+                              <BookOpenCheck size={17} aria-hidden="true" />
                             )}
                           </div>
                           <div className="min-w-0 flex-1">
-                            <span
-                              className={`mb-2 inline-flex rounded-full border px-2.5 py-1 text-[9px] font-bold tracking-wider ${
-                                isCertification
-                                  ? "border-[var(--theme-accent)] bg-[var(--theme-accent-soft)] text-[var(--theme-text)]"
-                                  : "border-[var(--theme-border)] bg-[var(--theme-soft-surface)] text-[var(--theme-muted)]"
-                              }`}
-                            >
-                              {isCertification
-                                ? t.certificates.badgeCertification
-                                : t.certificates.badgeTraining}
-                            </span>
-                            <h3 className="text-sm font-bold leading-snug text-[var(--theme-text)] sm:text-base">
+                            <div className="flex flex-wrap items-center gap-1.5">
+                              <span
+                                className={`inline-flex items-center rounded-full border px-2 py-0.5 text-[9px] font-bold tracking-[0.14em] uppercase ${
+                                  isCertification
+                                    ? "border-[var(--theme-accent)] bg-[var(--theme-accent-soft)] text-[var(--theme-text)]"
+                                    : "border-[var(--theme-border)] bg-[var(--theme-soft-surface)] text-[var(--theme-muted)]"
+                                }`}
+                              >
+                                {isCertification
+                                  ? t.certificates.badgeCertification
+                                  : t.certificates.badgeTraining}
+                              </span>
+                              <span className="inline-flex items-center rounded-full border border-[var(--theme-border)] bg-[var(--theme-soft-surface)] px-2 py-0.5 text-[10px] font-semibold leading-none text-[var(--theme-text)]">
+                                {certificate.year}
+                              </span>
+                            </div>
+                            <h3 className="mt-1.5 text-sm font-semibold leading-snug tracking-[-0.02em] text-[var(--theme-text)] sm:text-[0.95rem]">
                               {certificate.name}
                             </h3>
+                            <p className="mt-1 text-xs leading-snug text-[var(--theme-muted)]">
+                              {certificate.organization}
+                            </p>
                           </div>
                         </div>
 
-                        <div className="mt-1 flex min-h-[64px] flex-col items-start md:min-h-[50px]">
-                          <p className="text-xs leading-relaxed text-[var(--theme-muted)] sm:text-sm">
-                            {certificate.organization}
-                          </p>
-                          <span
-                            className="mt-2 inline-flex rounded-full bg-[var(--theme-soft-surface)] px-2.5 py-1 text-[10px] font-medium text-[var(--theme-text)]"
-                          >
-                            {certificate.year}
-                          </span>
-                        </div>
-
-                        <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-[var(--theme-border)] pt-3">
+                        <div className="mt-3 flex flex-wrap items-center gap-1.5 border-t border-[var(--theme-border)] pt-2.5">
                           {certificateUrl ? (
                             <>
                               <button
                                 type="button"
                                 onClick={() => openPreview(certificate)}
-                                className="inline-flex min-h-10 items-center gap-1.5 rounded-lg bg-[var(--theme-accent)] px-3 text-xs font-semibold text-[var(--theme-on-accent)] transition-colors hover:bg-[var(--theme-pink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+                                className="inline-flex h-8 items-center gap-1.5 rounded-full bg-[var(--theme-accent)] px-3 text-[11px] font-semibold text-[var(--theme-on-accent)] transition-colors hover:bg-[var(--theme-pink)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
                               >
-                                <Eye size={14} aria-hidden="true" />
+                                <Eye size={13} aria-hidden="true" />
                                 {t.certificates.previewButton}
                               </button>
                               <a
@@ -311,9 +308,9 @@ export default function Certificates() {
                                 aria-label={t.certificates.openNewTabAria(
                                   certificate.name,
                                 )}
-                                className="inline-flex min-h-10 w-10 items-center justify-center rounded-lg border border-[var(--theme-border-strong)] text-[var(--theme-text)] transition-colors hover:bg-[var(--theme-soft-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--theme-border-strong)] text-[var(--theme-text)] transition-colors hover:bg-[var(--theme-soft-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
                               >
-                                <ExternalLink size={15} aria-hidden="true" />
+                                <ExternalLink size={14} aria-hidden="true" />
                               </a>
                               <a
                                 href={certificateUrl}
@@ -321,13 +318,13 @@ export default function Certificates() {
                                 aria-label={t.certificates.downloadAria(
                                   certificate.name,
                                 )}
-                                className="inline-flex min-h-10 w-10 items-center justify-center rounded-lg border border-[var(--theme-border-strong)] text-[var(--theme-text)] transition-colors hover:bg-[var(--theme-soft-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
+                                className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-[var(--theme-border-strong)] text-[var(--theme-text)] transition-colors hover:bg-[var(--theme-soft-surface)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)]"
                               >
-                                <Download size={15} aria-hidden="true" />
+                                <Download size={14} aria-hidden="true" />
                               </a>
                             </>
                           ) : (
-                            <span className="inline-flex min-h-10 items-center text-xs text-[var(--theme-muted)]">
+                            <span className="inline-flex h-8 items-center text-[11px] text-[var(--theme-muted)]">
                               {t.certificates.unavailableLabel}
                             </span>
                           )}

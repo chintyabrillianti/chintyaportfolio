@@ -349,10 +349,10 @@ const projectDetailContent = {
       "Menjawab pertanyaan sejarah tanpa klaim yang tidak berdasar atau mengarang informasi membutuhkan mekanisme retrieval yang relevan, sitasi yang dapat diverifikasi, serta pengaman agar respons hanya dihasilkan ketika bukti pendukung valid.",
     solution:
       "Membangun sistem RAG dengan Python 3.13, backend FastAPI, dan antarmuka chatbot Streamlit yang menggabungkan ChromaDB, Gemini Embedding (gemini-embedding-001), dan Google Gemini API (google-genai), didukung ekstraksi dokumen dengan PyMuPDF, BeautifulSoup4, dan Requests, sitasi tingkat sumber dan paragraf, validasi bukti dengan pengaman fail-closed, serta evaluasi retrieval dan kualitas jawaban menggunakan RAGAS dan evaluasi kustom.",
-    showOverviewSection: false,
+    showOverviewSection: true,
     showFeaturesSection: false,
     showContributionSection: false,
-    showFaqSection: false,
+    showFaqSection: true,
     previewGallery: [
       {
         src: "/projects/leekuanyewai-main.png",

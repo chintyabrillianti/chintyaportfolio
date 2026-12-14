@@ -132,57 +132,6 @@ export default function ProjectPreviewGallery({
           </span>
         </figcaption>
       </figure>
-
-      {hasMultiple && (
-        <div
-          aria-label={t.projectDetail.gallery.selectAria(projectTitle)}
-          className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3 sm:gap-3 md:grid-cols-5"
-        >
-          {slides.map((slide, index) => {
-            const isActive = index === safeIndex;
-
-            return (
-              <button
-                key={slide.src}
-                type="button"
-                onClick={() =>
-                  goToIndex(index, index >= safeIndex ? 1 : -1)
-                }
-                aria-label={t.projectDetail.gallery.thumbnailAria(
-                  index + 1,
-                  slide.caption,
-                )}
-                aria-current={isActive ? "true" : undefined}
-                className={`group relative overflow-hidden rounded-xl border bg-[#0b0b10] p-1 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--theme-accent)] ${
-                  isActive
-                    ? "border-[var(--theme-accent)] opacity-100 ring-2 ring-[var(--theme-accent)]/40"
-                    : "border-[var(--theme-border)] opacity-65 hover:border-[var(--theme-border-strong)] hover:opacity-100"
-                }`}
-              >
-                <span className="relative block aspect-[16/9] overflow-hidden rounded-lg bg-[#0b0b10]">
-                  <Image
-                    src={slide.src}
-                    alt=""
-                    fill
-                    sizes="(max-width: 640px) 45vw, 220px"
-                    className="object-contain"
-                  />
-                </span>
-                <span
-                  aria-hidden="true"
-                  className={`absolute bottom-2 left-2 rounded-md px-1.5 py-0.5 text-[10px] font-medium tabular-nums tracking-wider ${
-                    isActive
-                      ? "bg-[var(--theme-accent)] text-[var(--theme-on-accent)]"
-                      : "bg-[#0b0b10]/80 text-white/80"
-                  }`}
-                >
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      )}
     </div>
   );
 }
