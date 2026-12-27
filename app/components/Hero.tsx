@@ -184,7 +184,7 @@ export default function Hero() {
             className="relative z-10 flex h-[360px] w-full max-w-[360px] items-end justify-center sm:h-[460px] sm:max-w-[400px] lg:h-[540px] lg:max-w-[420px]"
           >
             <Image
-              src="/profile-transparent.png"
+              src="/profile-transparent-v2.png"
               alt={personalData.name}
               fill
               className="profile-gentle-float -translate-y-5 object-contain object-bottom drop-shadow-[0_25px_35px_var(--theme-shadow)] sm:-translate-y-6 lg:-translate-y-8"

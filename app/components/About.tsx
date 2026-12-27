@@ -66,7 +66,7 @@ export default function About() {
         >
           <div className="relative h-[390px] overflow-hidden rounded-[1.5rem] bg-[var(--theme-soft-surface)] sm:h-[470px]">
             <Image
-              src="/profile-transparent.png"
+              src="/profile-transparent-v2.png"
               alt={personalData.name}
               fill
               sizes="(max-width: 640px) 90vw, 390px"

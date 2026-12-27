@@ -8,16 +8,38 @@ export type Certificate = {
 
 export const certificatesData: Certificate[] = [
   {
-    name: "AI Engineer for Millennial",
+    name: "AI Engineer For Milenial",
     organization: "Micro Skill — Pusat Pengembangan Literasi Digital (Komdigi)",
     year: "2026",
     file: "/certificates/Sertifikat_CHINTYA AYU BRILLIANTI_AI Engineer For Milenial (1).pdf",
     category: "training",
   },
   {
-    name: "IT – AI Agent for Programming",
-    organization: "IBM SkillsBuild",
+    name: "IT - AI Agent for Programming",
+    organization: "IBM SkillsBuild · Hacktiv8 Indonesia",
     year: "2026",
+    file: "/certificates/sertifikat ibm ai agent for programming.pdf",
+    category: "training",
+  },
+  {
+    name: "Fundamental Cybersecurity - DEX - Google - Nasional",
+    organization: "Digital Talent Academy — Pusat Pengembangan Talenta Digital",
+    year: "2026",
+    file: "/certificates/Sertifikat_CHINTYA AYU BRILLIANTI_Fundamental Cybersecurity - DEX - Google - Nasional.pdf",
+    category: "training",
+  },
+  {
+    name: "Intermediate Associate Network Administrator - Nasional",
+    organization: "Digital Talent Academy — Pusat Pengembangan Talenta Digital",
+    year: "2026",
+    file: "/certificates/Sertifikat_CHINTYA AYU BRILLIANTI_Intermediate Associate Network Administrator - Nasional (1).pdf",
+    category: "training",
+  },
+  {
+    name: "Belajar Dasar Cloud dan Gen AI di AWS",
+    organization: "Dicoding Academy",
+    year: "2026",
+    file: "/certificates/sertifikat_Cloud dan Gen AI di AWS.pdf",
     category: "training",
   },
   {
