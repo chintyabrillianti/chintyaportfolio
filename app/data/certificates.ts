@@ -18,7 +18,7 @@ export const certificatesData: Certificate[] = [
     name: "IT - AI Agent for Programming",
     organization: "IBM SkillsBuild · Hacktiv8 Indonesia",
     year: "2026",
-    file: "/certificates/sertifikat ibm ai agent for programming.pdf",
+    file: "/certificates/sertifikat ibm ai agent for programming(merge).pdf",
     category: "training",
   },
   {
